@@ -23,8 +23,8 @@ UNICODE_VERSION = "15.0.0"
 # those code points, so it accepts and rejects the same text on every verified
 # version. A version is added here only together with its complete delta and
 # the tests that pin it (tests/test_canon.py): for every other code point the
-# general category, the combining class and the decomposition must be the same
-# as in UNICODE_VERSION. Never widen this table without that verification.
+# general category, the combining class and the NFC and NFD forms must be the
+# same as in UNICODE_VERSION. Never widen this table without that verification.
 _ASSIGNED_SINCE_BASELINE: dict[str, tuple[tuple[int, int], ...]] = {
     "15.0.0": (),
     # Python 3.13: 627 code points, no change to any code point assigned in 15.0.0.

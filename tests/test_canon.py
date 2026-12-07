@@ -401,16 +401,20 @@ def test_character_verdicts_are_the_baseline_ones_on_every_verified_database():
 
 
 def test_normalization_data_is_the_baseline_one_on_every_verified_database():
-    """Combining class and decomposition of every code point, hashed: the data
-    NFC depends on. The digest was computed on Unicode 15.0.0."""
+    """Combining class, NFC and NFD of every code point, hashed. The digest was
+    computed on Unicode 15.0.0. It covers the results of normalization, not the
+    output of ``unicodedata.decomposition()``, whose form differs between
+    interpreter releases that share one Unicode database."""
     digest = hashlib.sha256()
     for code_point in range(0x110000):
         if 0xD800 <= code_point <= 0xDFFF:
             continue
         char = chr(code_point)
-        line = f"{code_point:x};{unicodedata.combining(char)};{unicodedata.decomposition(char)}\n"
+        nfc = unicodedata.normalize("NFC", char)
+        nfd = unicodedata.normalize("NFD", char)
+        line = f"{code_point:x};{unicodedata.combining(char)};{nfc};{nfd}\n"
         digest.update(line.encode("utf-8"))
-    assert digest.hexdigest() == "69377337ae3a9567a6891d5ae8023e0628809b9c3e26d051132554909f45fe20"
+    assert digest.hexdigest() == "e74b6a926f1e5f8885433362734fbcb93b366670c7aac5d665dd9d89d9a3cbb0"
 
 
 @pytest.mark.parametrize(
