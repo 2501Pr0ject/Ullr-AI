@@ -1,5 +1,6 @@
 # One image for every role. It contains code only: secrets, policy overrides
-# and state are mounted at run time. Canon v1 requires Python 3.12 (Unicode 15.0).
+# and state are mounted at run time. The images stay pinned to Python 3.12;
+# canon v1 is verified on Unicode 15.0 (Python 3.12) and 15.1 (Python 3.13).
 FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS build
 
 RUN pip install --no-cache-dir uv==0.13.6
