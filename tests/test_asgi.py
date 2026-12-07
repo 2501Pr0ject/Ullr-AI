@@ -7,6 +7,7 @@ import pytest
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
+from ullr_ai import asgi
 from ullr_ai.asgi import new_app
 
 LIMIT = 10
@@ -113,3 +114,33 @@ def test_invalid_or_ambiguous_content_length_is_refused(headers):
     assert (status, body) == (400, {"error": "invalid_request"})
     assert receive_calls == 0
     assert seen == []
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "\u00b2".encode("utf-8"),  # superscript two: a digit for str.isdigit(), not for int()
+        "\u00b2".encode("latin-1"),  # the same character as a single header byte
+        "\u0663".encode("utf-8"),  # Arabic-Indic digit three: int("\u0663") == 3
+        "\uff15".encode("utf-8"),  # fullwidth digit five
+        "1\u00b2".encode("utf-8"),
+        "\u0661\u0660".encode("utf-8"),
+        b"+5",
+        b"5\n",
+        b"0x5",
+    ],
+)
+def test_content_length_with_anything_but_ascii_digits_is_refused(value):
+    """Header values reach the middleware as bytes. A non-ASCII digit must get a
+    400 from the size check itself: never a 500, and never a parsed length."""
+    seen = []
+    status, body, receive_calls = call(build_app(seen), [b"hello"], [(b"content-length", value)])
+    assert (status, body) == (400, {"error": "invalid_request"})
+    assert receive_calls == 0
+    assert seen == []
+
+
+def test_content_length_pattern_is_ascii_only():
+    assert asgi._CONTENT_LENGTH.pattern == rb"[0-9]{1,12}"
+    assert asgi._CONTENT_LENGTH.fullmatch(b"0") is not None
+    assert asgi._CONTENT_LENGTH.fullmatch(b"9" * 12) is not None

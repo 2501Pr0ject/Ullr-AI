@@ -6,6 +6,7 @@ is ever echoed back.
 
 import hmac
 import json
+import re
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -13,6 +14,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+# A declared Content-Length: ASCII digits only. Header values are bytes in ASGI;
+# the pattern is explicit so that no Unicode digit ("\u00b2", "\u0663") can ever count.
+_CONTENT_LENGTH = re.compile(rb"[0-9]{1,12}")
 
 
 class BodyTooLarge(Exception):
@@ -42,7 +47,7 @@ class BodyLimitMiddleware:
 
         declared = [value for name, value in scope["headers"] if name == b"content-length"]
         if declared:
-            if len(declared) > 1 or not declared[0].isdigit() or len(declared[0]) > 12:
+            if len(declared) > 1 or _CONTENT_LENGTH.fullmatch(declared[0]) is None:
                 await _send_error(send, 400, "invalid_request")
                 return
             if int(declared[0]) > self.max_bytes:
