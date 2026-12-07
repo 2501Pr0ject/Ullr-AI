@@ -17,10 +17,34 @@ CANON_VERSION = 1
 # NFC and general categories come from the interpreter's Unicode database.
 # Canon v1 is defined against this exact version (Python 3.12).
 UNICODE_VERSION = "15.0.0"
-if unicodedata.unidata_version != UNICODE_VERSION:
-    raise RuntimeError(
-        f"canon v1 requires Unicode {UNICODE_VERSION}, found {unicodedata.unidata_version}"
-    )
+
+# Verified Unicode databases, each with the inclusive ranges of code points it
+# assigns that are unassigned (Cn) in UNICODE_VERSION. Canon v1 keeps rejecting
+# those code points, so it accepts and rejects the same text on every verified
+# version. A version is added here only together with its complete delta and
+# the tests that pin it (tests/test_canon.py): for every other code point the
+# general category, the combining class and the decomposition must be the same
+# as in UNICODE_VERSION. Never widen this table without that verification.
+_ASSIGNED_SINCE_BASELINE: dict[str, tuple[tuple[int, int], ...]] = {
+    "15.0.0": (),
+    # Python 3.13: 627 code points, no change to any code point assigned in 15.0.0.
+    "15.1.0": ((0x2FFC, 0x2FFF), (0x31EF, 0x31EF), (0x2EBF0, 0x2EE5D)),
+}
+VERIFIED_UNICODE_VERSIONS = frozenset(_ASSIGNED_SINCE_BASELINE)
+
+
+def _unassigned_in_baseline(unidata_version: str) -> tuple[tuple[int, int], ...]:
+    """Delta ranges of a verified Unicode database. Any other version is refused."""
+    if unidata_version not in _ASSIGNED_SINCE_BASELINE:
+        raise RuntimeError(
+            f"canon v1 is verified for Unicode {', '.join(sorted(VERIFIED_UNICODE_VERSIONS))};"
+            f" this interpreter has Unicode {unidata_version}, which is not supported"
+        )
+    return _ASSIGNED_SINCE_BASELINE[unidata_version]
+
+
+# Fails at import on an unverified database: the Gateway must not start on it.
+_UNASSIGNED_IN_BASELINE = _unassigned_in_baseline(unicodedata.unidata_version)
 
 MAX_INT = 2**53 - 1
 MAX_DEPTH = 32
@@ -154,11 +178,19 @@ def canonical_json(value: Any) -> bytes:
     return text.encode("utf-8")
 
 
+def _is_unassigned_in_baseline(char: str) -> bool:
+    """True for a code point this database assigns but UNICODE_VERSION does not."""
+    code_point = ord(char)
+    return any(first <= code_point <= last for first, last in _UNASSIGNED_IN_BASELINE)
+
+
 def check_text(text: Any, *, multiline: bool = False) -> str:
     """Validate a free-text value and return it unchanged.
 
     The text must be NFC and must not contain any character from the forbidden
-    categories. U+000A is accepted only when ``multiline`` is true.
+    categories, as defined by UNICODE_VERSION: a code point assigned only by a
+    newer verified database is rejected as unassigned. U+000A is accepted only
+    when ``multiline`` is true.
     """
     if type(text) is not str:
         raise CanonError("text must be a string")
@@ -167,7 +199,7 @@ def check_text(text: Any, *, multiline: bool = False) -> str:
     for char in text:
         if multiline and char == "\n":
             continue
-        if unicodedata.category(char) in _FORBIDDEN_CATEGORIES:
+        if unicodedata.category(char) in _FORBIDDEN_CATEGORIES or _is_unassigned_in_baseline(char):
             raise CanonError(f"forbidden character U+{ord(char):04X}")
     return text
 

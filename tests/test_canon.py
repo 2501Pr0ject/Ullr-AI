@@ -316,7 +316,101 @@ def test_round_trip_and_idempotence(value):
 
 def test_unicode_database_version_is_pinned():
     assert canon.UNICODE_VERSION == "15.0.0"
-    assert unicodedata.unidata_version == canon.UNICODE_VERSION
+    assert canon.VERIFIED_UNICODE_VERSIONS == {"15.0.0", "15.1.0"}
+    assert unicodedata.unidata_version in canon.VERIFIED_UNICODE_VERSIONS
+
+
+@pytest.mark.parametrize("version", ["16.0.0", "15.2.0", "14.0.0", "15.1", "15.0.0 ", "", "15"])
+def test_unverified_unicode_database_is_refused(version):
+    with pytest.raises(RuntimeError, match="not supported"):
+        canon._unassigned_in_baseline(version)
+
+
+def test_unicode_delta_ranges_are_pinned():
+    """Code points each verified database assigns beyond the 15.0.0 baseline."""
+    assert canon._ASSIGNED_SINCE_BASELINE == {
+        "15.0.0": (),
+        "15.1.0": ((0x2FFC, 0x2FFF), (0x31EF, 0x31EF), (0x2EBF0, 0x2EE5D)),
+    }
+    assert sum(last - first + 1 for first, last in canon._ASSIGNED_SINCE_BASELINE["15.1.0"]) == 627
+    assert (
+        canon._UNASSIGNED_IN_BASELINE
+        == (canon._ASSIGNED_SINCE_BASELINE[unicodedata.unidata_version])
+    )
+
+
+def test_delta_ranges_are_exactly_what_this_database_assigns_beyond_the_baseline():
+    """Inside the ranges of this database every code point is assigned here; on
+    the baseline database the table is empty and those code points are Cn."""
+    for first, last in canon._UNASSIGNED_IN_BASELINE:
+        for code_point in range(first, last + 1):
+            assert unicodedata.category(chr(code_point)) != "Cn"
+    if unicodedata.unidata_version == canon.UNICODE_VERSION:
+        for first, last in canon._ASSIGNED_SINCE_BASELINE["15.1.0"]:
+            for code_point in range(first, last + 1):
+                assert unicodedata.category(chr(code_point)) == "Cn"
+
+
+@pytest.mark.parametrize(
+    "code_point",
+    [0x2FFC, 0x2FFD, 0x2FFF, 0x31EF, 0x2EBF0, 0x2EBF1, 0x2ED00, 0x2EE5C, 0x2EE5D],
+)
+@pytest.mark.parametrize("multiline", [False, True])
+def test_code_points_assigned_after_the_baseline_are_rejected(code_point, multiline):
+    with pytest.raises(CanonError, match=f"forbidden character U\\+{code_point:04X}"):
+        check_text(f"a{chr(code_point)}b", multiline=multiline)
+
+
+@pytest.mark.parametrize(
+    ("code_point", "accepted"),
+    [
+        (0x2FFB, True),  # assigned in 15.0.0, just before the first range
+        (0x3000, True),
+        (0x31EE, False),  # unassigned in 15.0.0 and in 15.1.0
+        (0x31F0, True),
+        (0x2EBEF, False),
+        (0x2EE5E, False),
+    ],
+)
+def test_neighbours_of_the_delta_ranges_keep_their_baseline_verdict(code_point, accepted):
+    text = chr(code_point)
+    if accepted:
+        assert check_text(text) == text
+    else:
+        with pytest.raises(CanonError, match="forbidden character"):
+            check_text(text)
+
+
+def _accepts(text):
+    try:
+        check_text(text)
+    except CanonError:
+        return False
+    return True
+
+
+def test_character_verdicts_are_the_baseline_ones_on_every_verified_database():
+    """Accept or reject, for every code point, hashed. The digest was computed
+    on Unicode 15.0.0: any verified database must reproduce it exactly."""
+    verdicts = bytes(_accepts(chr(code_point)) for code_point in range(0x110000))
+    assert sum(verdicts) == 147_894
+    assert (
+        hashlib.sha256(verdicts).hexdigest()
+        == "3760890f6f02bcd35a87652398ae6a067e51cf60a3b1d20ce96aa64565fa9060"
+    )
+
+
+def test_normalization_data_is_the_baseline_one_on_every_verified_database():
+    """Combining class and decomposition of every code point, hashed: the data
+    NFC depends on. The digest was computed on Unicode 15.0.0."""
+    digest = hashlib.sha256()
+    for code_point in range(0x110000):
+        if 0xD800 <= code_point <= 0xDFFF:
+            continue
+        char = chr(code_point)
+        line = f"{code_point:x};{unicodedata.combining(char)};{unicodedata.decomposition(char)}\n"
+        digest.update(line.encode("utf-8"))
+    assert digest.hexdigest() == "69377337ae3a9567a6891d5ae8023e0628809b9c3e26d051132554909f45fe20"
 
 
 @pytest.mark.parametrize(
