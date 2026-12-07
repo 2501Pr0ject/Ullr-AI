@@ -22,7 +22,7 @@ make test    # L1 conformance tests: no Docker, no GPU, no API key
 ```
 
 - **Supported Python versions:** 3.12 and 3.13, both run in CI. Other versions are refused at import; the Docker images use 3.12.
-- **Current test count (v1.3):** 1,996 pass and 2 are skipped, on 3.12 and on 3.13. The figures in the summary above and in section 7 describe the submitted commit and are unchanged.
+- **Current test count (v1.3):** 1,998 tests, on 3.12 and on 3.13; up to 2 are skipped depending on the environment (one needs a model server, one needs an operating system that allows a TCP self-connection). The figures in the summary above and in section 7 describe the submitted commit and are unchanged.
 - **Where the core check is:** [`docs/DECISION_PATH.md`](docs/DECISION_PATH.md) follows one irreversible action from the agent's request to its execution, with the file, function and tests of each step.
 - **What is open and what is planned:** [`ROADMAP.md`](ROADMAP.md).
 
