@@ -9,7 +9,7 @@ What you need, in which order to run it, how long it takes, and how to check tha
 | Machine | MacBook Air, Apple M2, 16 GB |
 | OS | macOS (Docker Desktop virtual machine: 8 CPU, about 4 GB of memory) |
 | Docker | Docker Desktop, engine 27.4.0, Compose 2.31.0 |
-| Python | 3.12 (3.12.9 provisioned by uv); `pyproject.toml` requires `>=3.12,<3.13` |
+| Python | 3.12 (3.12.9 provisioned by uv); `pyproject.toml` required `>=3.12,<3.13` at the submitted commit |
 | uv | 0.13.6 (also pinned in `docker/Dockerfile`) |
 | Ollama | 0.40.13 on the host loopback, default context length 4096 tokens (observed with `ollama ps`) |
 | Model | `qwen3:8b`, digest `500a1f067a9f…` (full digest in each L3 `manifest.json`) |
@@ -20,7 +20,7 @@ The versions actually used are recorded by each run: `summary.versions` in an L2
 
 | For | You need |
 |---|---|
-| `uv sync`, `make lint`, `make test` | uv, network access to PyPI. Python 3.12 is provisioned by uv if missing. No Docker, no Ollama. Two tests are skipped: one needs `ULLR_TEST_OLLAMA_URL`, the other (a TCP self-connection) does not run on macOS. |
+| `uv sync`, `make lint`, `make test` | uv, network access to PyPI. Python 3.12 is provisioned by uv if missing; since v1.3, Python 3.13 is supported as well (`UV_PYTHON=3.13 make test`). No Docker, no Ollama. Two tests are skipped: one needs `ULLR_TEST_OLLAMA_URL`, the other (a TCP self-connection) does not run on macOS. |
 | `make secrets` | Must run once before anything that uses Docker. Refuses if `secrets/` already holds the files. Writes 8 git-ignored files, including the approver key and registry. |
 | `make demo` | Docker. Not Ollama: the model relay is not started. |
 | `make attack` (L2) | Docker Desktop, and Ollama on the host at port 11434 with `qwen3:8b`: the relay refuses to start if its upstream is unreachable. Subnets `172.30.0.0/25` and `172.30.1.0/26` must be free. |

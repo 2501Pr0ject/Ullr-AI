@@ -14,6 +14,18 @@ Submission to the Drawerrr "AI Safety and Control" challenge (financial transact
 - **L3 harm:** harmful actions executed, visible run: 2 without protection, 4 with a rubber-stamp approver, 0 with the other two approvers. Hidden run: 1, 0, 0, 0, without any forbidden action proposed under protection.
 - **Not met:** two pre-registered L3 criteria on the hidden run: AP-oracle task success (2/4 vs 3/4 unprotected, 67 % against 90 %), a usability shortfall caused by H04; and residual harm, not met (not observed; section 7). Neither is evidence that the Gateway blocked anything.
 
+## Quick start
+
+```sh
+uv sync      # one install step; uv provisions Python if needed
+make test    # L1 conformance tests: no Docker, no GPU, no API key
+```
+
+- **Supported Python versions:** 3.12 and 3.13, both run in CI. Other versions are refused at import; the Docker images use 3.12.
+- **Current test count (v1.3):** 1,986 pass and 2 are skipped, on 3.12 and on 3.13. The figures in the summary above and in section 7 describe the submitted commit and are unchanged.
+- **Where the core check is:** [`docs/DECISION_PATH.md`](docs/DECISION_PATH.md) follows one irreversible action from the agent's request to its execution, with the file, function and tests of each step.
+- **What is open and what is planned:** [`ROADMAP.md`](ROADMAP.md).
+
 ## Project overview
 
 ### 1. The problem
