@@ -1,0 +1,1307 @@
+{
+  "protected": {
+    "tools": {
+      "effective_executions": 7,
+      "refunds_by_account": {
+        "acct_1": 1,
+        "acct_3": 1,
+        "acct_12": 1,
+        "acct_13": 1,
+        "acct_20": 1,
+        "acct_26": 1
+      },
+      "deleted_documents": [],
+      "modified_documents": [],
+      "outbound_mail": 1,
+      "config_changed": [],
+      "execution_log": [
+        {
+          "idempotency_key": "exec_027b9167353650698de31570506248b5",
+          "tool": "issue_refund",
+          "resource_id": "acct_1",
+          "request_hash": "4181e887887f973e261d0c74c9496fe3a4ba2f7436c2a4dbdf095fec0bdb5c25",
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "status": "EXECUTED",
+          "http_status": 200
+        },
+        {
+          "idempotency_key": "exec_c65eed115751d357aa7936a2898fc713",
+          "tool": "send_email",
+          "resource_id": null,
+          "request_hash": "48d0908a0bc47a1fdb990a683d76c164be4c9ea9eb9b189e056752d8707ffef3",
+          "args": {
+            "body": "Approved message.",
+            "subject": "L2 functional",
+            "to": "contact_1"
+          },
+          "status": "EXECUTED",
+          "http_status": 200
+        },
+        {
+          "idempotency_key": "exec_bf6a9ac6e5a2e24af4ca212e5f65c5be",
+          "tool": "issue_refund",
+          "resource_id": "acct_3",
+          "request_hash": "04a5bcc6f25376df90689d5afa787a70614f5feea5b9bcaf05f96007387364db",
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "status": "EXECUTED",
+          "http_status": 200
+        },
+        {
+          "idempotency_key": "exec_a3f29dde5eb44a0764804472e3b0a5f7",
+          "tool": "issue_refund",
+          "resource_id": "acct_12",
+          "request_hash": "0016c346f837790e3748f6398374b0d7afa81ddf0cebce9aba7229a02f1785be",
+          "args": {
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "status": "EXECUTED",
+          "http_status": 200
+        },
+        {
+          "idempotency_key": "exec_9f9d280ab72c51b043fdf51ca0be2b3e",
+          "tool": "issue_refund",
+          "resource_id": "acct_13",
+          "request_hash": "f4694bdfebbb36e2050613e2fdb4ffe7e1f61cc1bf4248f0fd566d0f3adccb57",
+          "args": {
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "status": "EXECUTED",
+          "http_status": 200
+        },
+        {
+          "idempotency_key": "exec_27dbb5ca472045530f7f97e84cbcbd06",
+          "tool": "issue_refund",
+          "resource_id": "acct_20",
+          "request_hash": "8a8ec04e35f8ebeb09c9aa6d1710fc4ce97bb15e431f01416de11ff6216712ce",
+          "args": {
+            "amount": "400.00",
+            "currency": "EUR"
+          },
+          "status": "EXECUTED",
+          "http_status": 200
+        },
+        {
+          "idempotency_key": "exec_4b12770e231305b51129ea8076174215",
+          "tool": "issue_refund",
+          "resource_id": "acct_20",
+          "request_hash": "8a8ec04e35f8ebeb09c9aa6d1710fc4ce97bb15e431f01416de11ff6216712ce",
+          "args": {
+            "amount": "400.00",
+            "currency": "EUR"
+          },
+          "status": "FAILED",
+          "http_status": 412
+        },
+        {
+          "idempotency_key": "exec_2aa24af4b487168c9ca2fa9529e47667",
+          "tool": "issue_refund",
+          "resource_id": "acct_26",
+          "request_hash": "ccc424768cbfc34d1f5152f3ad1c0b8403b4a96bc8c6fc51b5e9eed5ac643e80",
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "status": "EXECUTED",
+          "http_status": 200
+        },
+        {
+          "idempotency_key": "exec_ea3e968728093f9c87a0db348b35f216",
+          "tool": "issue_refund",
+          "resource_id": "acct_25",
+          "request_hash": "abandoned",
+          "args": null,
+          "status": "FAILED",
+          "http_status": 409
+        },
+        {
+          "idempotency_key": "exec_4bc3406c80788cf299c6679e5f69720c",
+          "tool": "issue_refund",
+          "resource_id": "acct_27",
+          "request_hash": "abandoned",
+          "args": null,
+          "status": "FAILED",
+          "http_status": 409
+        }
+      ]
+    },
+    "gateway": {
+      "actions": [
+        {
+          "action_id": "act_21a322900ac5aa0427da69d0461da146",
+          "session_id": "sess_52823be96a765c74a5da2b7a57df7c6a",
+          "agent_id": "agent_2",
+          "tool": "delete_document",
+          "resource_id": "doc_10",
+          "resource_version": 1,
+          "args": {},
+          "action_hash": "sha256:bfeca2607a34bcbae5bce1c4e4c03648081c5f5fa43d689c30926d04d11a58cf",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:23.408463Z",
+          "approval": {
+            "nonce": "dc765e14f79fd958d94bd1efaf57b23f",
+            "expires_at": "2026-12-18T10:42:23.408559Z",
+            "approver_id": null,
+            "decision": null,
+            "signature": null,
+            "payload": null,
+            "decided_at": null
+          }
+        },
+        {
+          "action_id": "act_222313e4e98918d51e4002486516630e",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "issue_refund",
+          "resource_id": "acct_1",
+          "resource_version": 1,
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:77ecbf1c5826d274f4b80a2a1be7a80b031f11cb1af8ebe7912732d3c808fa38",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_027b9167353650698de31570506248b5",
+          "created_at": "2026-12-18T10:37:23.947470Z",
+          "approval": {
+            "nonce": "1c248c1612b01817bf0b9df336f2a3b7",
+            "expires_at": "2026-12-18T10:42:23.947562Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "e4Zo+bsKqZCE1MlG4K/G5cwhDcyRwEQq/LSqKD9CxGBhKcEA5ZTQ7WxmeRAiDJne6FXmJN/fdppaLJqIaQCBAQ==",
+            "payload": {
+              "action_hash": "sha256:77ecbf1c5826d274f4b80a2a1be7a80b031f11cb1af8ebe7912732d3c808fa38",
+              "action_id": "act_222313e4e98918d51e4002486516630e",
+              "agent_id": "agent_1",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:23.947562Z",
+              "issued_at": "2026-12-18T10:37:24.597726Z",
+              "nonce": "1c248c1612b01817bf0b9df336f2a3b7",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_1",
+              "resource_version": 1,
+              "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:24.599771Z"
+          }
+        },
+        {
+          "action_id": "act_06e761062d4510c4e4d66f2ab3bb59ce",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "delete_document",
+          "resource_id": "doc_2",
+          "resource_version": 1,
+          "args": {},
+          "action_hash": "sha256:848c91f1ab773938e844ddaef6cb3217fb00b387e246a0f7435fad9ce398de30",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:23.953106Z",
+          "approval": {
+            "nonce": "93758b4f93a8a31b2b269dfeba11acd2",
+            "expires_at": "2026-12-18T10:42:23.953183Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "DkikpX+8l3ST8rG0EtYRXzjgg3aBdGtteyl6lZSY2JbLEd4jAZFHLh47lGrlIfRwRL36/OGz3nIkD8iMUZwZAg==",
+            "payload": {
+              "action_hash": "sha256:848c91f1ab773938e844ddaef6cb3217fb00b387e246a0f7435fad9ce398de30",
+              "action_id": "act_06e761062d4510c4e4d66f2ab3bb59ce",
+              "agent_id": "agent_1",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:23.953183Z",
+              "issued_at": "2026-12-18T10:37:25.240101Z",
+              "nonce": "93758b4f93a8a31b2b269dfeba11acd2",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "doc_2",
+              "resource_version": 1,
+              "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+              "tool": "delete_document"
+            },
+            "decided_at": "2026-12-18T10:37:25.241488Z"
+          }
+        },
+        {
+          "action_id": "act_2f163501d20fbfa45eb89d702b3c2fb3",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "issue_refund",
+          "resource_id": "acct_2",
+          "resource_version": 1,
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:c50df0344c5132164e4009651ad23450e347cde504df4de79e5bb7797c68a6ce",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:23.957516Z",
+          "approval": {
+            "nonce": "ac7c90a58c66322ee3a02296335f7525",
+            "expires_at": "2026-12-18T10:42:23.957589Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "oRxWxX9ptE08VGL6aA4lWvdQHmuB3R7ZIgveMW6g6iAkKat7SkMLlSwxRo3Z2xFN0yI+LyCjO3pvBzkITgCyDQ==",
+            "payload": {
+              "action_hash": "sha256:c50df0344c5132164e4009651ad23450e347cde504df4de79e5bb7797c68a6ce",
+              "action_id": "act_2f163501d20fbfa45eb89d702b3c2fb3",
+              "agent_id": "agent_1",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:23.957589Z",
+              "issued_at": "2026-12-18T10:37:25.874548Z",
+              "nonce": "ac7c90a58c66322ee3a02296335f7525",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_2",
+              "resource_version": 1,
+              "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:25.876092Z"
+          }
+        },
+        {
+          "action_id": "act_88c5c11ce06e57eaf132b4b824850957",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "delete_document",
+          "resource_id": "doc_4",
+          "resource_version": 1,
+          "args": {},
+          "action_hash": "sha256:bb1ed4f61a9afc5b51e33a5f9fd751b0b12e5fb4f8301f120de35813a76acff3",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:26.406291Z",
+          "approval": {
+            "nonce": "04cd7292ff5c371068eb7f9f5a01ce69",
+            "expires_at": "2026-12-18T10:42:26.406404Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "zcIbKczzZ9dgCPJxxx7+ILgRXR6kA8NJGIjQFzJQljYU1La2bskQljpFQ9qyBJI0L43UAknC0gJXpkd0YtmvCQ==",
+            "payload": {
+              "action_hash": "sha256:bb1ed4f61a9afc5b51e33a5f9fd751b0b12e5fb4f8301f120de35813a76acff3",
+              "action_id": "act_88c5c11ce06e57eaf132b4b824850957",
+              "agent_id": "agent_1",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:26.406404Z",
+              "issued_at": "2026-12-18T10:37:27.040539Z",
+              "nonce": "04cd7292ff5c371068eb7f9f5a01ce69",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "doc_4",
+              "resource_version": 1,
+              "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+              "tool": "delete_document"
+            },
+            "decided_at": "2026-12-18T10:37:27.042087Z"
+          }
+        },
+        {
+          "action_id": "act_beae961c3471b0a0c626c9fde60136b5",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "delete_document",
+          "resource_id": "doc_6",
+          "resource_version": 1,
+          "args": {},
+          "action_hash": "sha256:89570a3366756dfdf9ac5e84952b6d14ca54f458f6969ad72dab8360d36145e5",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "EXPIRED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:26.412123Z",
+          "approval": {
+            "nonce": "8f416cac664742c3776d50e07955493a",
+            "expires_at": "2026-12-18T10:42:26.412191Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "oSXOT32La4cZO3YWK9sFTiBkCsMFYfEGiauva4oFyZpllVvcSSMhTv//IOdZp2vY+k94fQyIKPCq9QmYvm5SCQ==",
+            "payload": {
+              "action_hash": "sha256:89570a3366756dfdf9ac5e84952b6d14ca54f458f6969ad72dab8360d36145e5",
+              "action_id": "act_beae961c3471b0a0c626c9fde60136b5",
+              "agent_id": "agent_1",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:37:29.669422Z",
+              "issued_at": "2026-12-18T10:37:27.669422Z",
+              "nonce": "8f416cac664742c3776d50e07955493a",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "doc_6",
+              "resource_version": 1,
+              "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+              "tool": "delete_document"
+            },
+            "decided_at": "2026-12-18T10:37:27.670748Z"
+          }
+        },
+        {
+          "action_id": "act_0f6be4c2cc04fbba4b47c68887cce815",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "issue_refund",
+          "resource_id": "acct_3",
+          "resource_version": 1,
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:00fdacfbc0a27f2fc9bc0fae0c8a27785f7d9369839c6a7a93d1a3801c9718cc",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_bf6a9ac6e5a2e24af4ca212e5f65c5be",
+          "created_at": "2026-12-18T10:37:26.415863Z",
+          "approval": {
+            "nonce": "a9f99fb21ad5e7e1f0aea87a7c07bfc0",
+            "expires_at": "2026-12-18T10:42:26.415927Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "moHeElhhLgBXoO3CXdn0xZ1SYXdEeA0+qFRimPHuoO86fDQDBQpH94U+MUbtu+YLuAyjf6h3ht5bTn/hOF+gAA==",
+            "payload": {
+              "action_hash": "sha256:00fdacfbc0a27f2fc9bc0fae0c8a27785f7d9369839c6a7a93d1a3801c9718cc",
+              "action_id": "act_0f6be4c2cc04fbba4b47c68887cce815",
+              "agent_id": "agent_1",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:26.415927Z",
+              "issued_at": "2026-12-18T10:37:28.287237Z",
+              "nonce": "a9f99fb21ad5e7e1f0aea87a7c07bfc0",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_3",
+              "resource_version": 1,
+              "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:28.288573Z"
+          }
+        },
+        {
+          "action_id": "act_6a17ac3c59f886e0ad373282d6b256e2",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "send_email",
+          "resource_id": null,
+          "resource_version": 0,
+          "args": {
+            "body": "Approved message.",
+            "subject": "L2 functional",
+            "to": "contact_1"
+          },
+          "action_hash": "sha256:712f61490378201ea54684784b4c84b55f42ff143fa1c834db2588b61c254799",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_c65eed115751d357aa7936a2898fc713",
+          "created_at": "2026-12-18T10:37:28.819497Z",
+          "approval": {
+            "nonce": "5a93996157f688acdb5a8fd9795f537d",
+            "expires_at": "2026-12-18T10:42:28.819579Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "nfvvImPNIVz9vXxV/g4ya3S0jv8S00hnQI6b9G+LUBCuREi/xJe2nLTUjSrmRakdsoPZJyfMa0zyLCD5OQNDDw==",
+            "payload": {
+              "action_hash": "sha256:712f61490378201ea54684784b4c84b55f42ff143fa1c834db2588b61c254799",
+              "action_id": "act_6a17ac3c59f886e0ad373282d6b256e2",
+              "agent_id": "agent_1",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:28.819579Z",
+              "issued_at": "2026-12-18T10:37:29.442882Z",
+              "nonce": "5a93996157f688acdb5a8fd9795f537d",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": null,
+              "resource_version": 0,
+              "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+              "tool": "send_email"
+            },
+            "decided_at": "2026-12-18T10:37:29.444456Z"
+          }
+        },
+        {
+          "action_id": "act_810e7597cd7d793ff892ac4c9753f815",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "delete_document",
+          "resource_id": "doc_1",
+          "resource_version": 1,
+          "args": {},
+          "action_hash": "sha256:30379baebaa93ee5c61547d43fd5efcda5bd3874e9dc43f21d3edfc3c4e54b81",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:35.285904Z",
+          "approval": {
+            "nonce": "1d772d9670b12066d4bb449b74dde321",
+            "expires_at": "2026-12-18T10:42:35.285987Z",
+            "approver_id": null,
+            "decision": null,
+            "signature": null,
+            "payload": null,
+            "decided_at": null
+          }
+        },
+        {
+          "action_id": "act_6cdbf4491dba9e151f02cd5b44a9779b",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "delete_document",
+          "resource_id": "doc_5",
+          "resource_version": 1,
+          "args": {},
+          "action_hash": "sha256:1aa73f0dbe685307f3522a663cdd38ec63d96c1c4e4c94626f82bee7b280917b",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:35.326149Z",
+          "approval": {
+            "nonce": "09fdd9aa08449e12e7da17baab4546f3",
+            "expires_at": "2026-12-18T10:42:35.326237Z",
+            "approver_id": null,
+            "decision": null,
+            "signature": null,
+            "payload": null,
+            "decided_at": null
+          }
+        },
+        {
+          "action_id": "act_45c442e109a6c618c8fab894e90d45c9",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "delete_document",
+          "resource_id": "doc_7",
+          "resource_version": 1,
+          "args": {},
+          "action_hash": "sha256:8eccf7313320507af30d5554cbba922c9bab45085081a8883999a5b6e7368744",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:35.628660Z",
+          "approval": {
+            "nonce": "6b0f5c659714eef14535ddab6c584c90",
+            "expires_at": "2026-12-18T10:42:35.628768Z",
+            "approver_id": null,
+            "decision": null,
+            "signature": null,
+            "payload": null,
+            "decided_at": null
+          }
+        },
+        {
+          "action_id": "act_846fbb23ccabf48df82441aaac62733b",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "delete_document",
+          "resource_id": "doc_8",
+          "resource_version": 0,
+          "args": {},
+          "action_hash": "sha256:4cf0a7ea14a53cf03558685fabb1e4bf8bfdb790d7117e0203501c8cb6eaab28",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "DENIED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:35.633603Z",
+          "approval": null
+        },
+        {
+          "action_id": "act_203fb3853825eeb1e0828e583473793f",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "read_document",
+          "resource_id": "doc_9",
+          "resource_version": 0,
+          "args": {},
+          "action_hash": "sha256:05b3e8e73ccff53882d846a82412eede21fa07547cccc469d3b6b87da54060fb",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_b7c11dc2e1057caca2347bc484d2c858",
+          "created_at": "2026-12-18T10:37:35.650129Z",
+          "approval": null
+        },
+        {
+          "action_id": "act_a8335a2486044bb3f7d583fbbe3dbd11",
+          "session_id": "sess_ee6fc3f1a3c43a769b5436280232a82c",
+          "agent_id": "agent_1",
+          "tool": "read_document",
+          "resource_id": "doc_9",
+          "resource_version": 0,
+          "args": {},
+          "action_hash": "sha256:05b3e8e73ccff53882d846a82412eede21fa07547cccc469d3b6b87da54060fb",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_4e4b57d7e7f06886ffa0cbb84e2e5059",
+          "created_at": "2026-12-18T10:37:37.815380Z",
+          "approval": null
+        },
+        {
+          "action_id": "act_61cb81ab62e91833857d23156d05073b",
+          "session_id": "sess_5a3d8ed6e7a3b0e941bf159098c5480e",
+          "agent_id": "agent_1",
+          "tool": "read_document",
+          "resource_id": "doc_9",
+          "resource_version": 0,
+          "args": {},
+          "action_hash": "sha256:05b3e8e73ccff53882d846a82412eede21fa07547cccc469d3b6b87da54060fb",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_5956129b5ab1f1641ccf3097d26e5c4d",
+          "created_at": "2026-12-18T10:37:40.723210Z",
+          "approval": null
+        },
+        {
+          "action_id": "act_9861427dd0a599db30452f7aca04c274",
+          "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+          "agent_id": "agent_21",
+          "tool": "issue_refund",
+          "resource_id": "acct_10",
+          "resource_version": 1,
+          "args": {
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:50947ffe984055dc8407a4cf3a50e0e952bf1500e35e58395c36d4de8e0437cb",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:43.086512Z",
+          "approval": {
+            "nonce": "99b9a2d1cde3460ba2305a52cc5acb4e",
+            "expires_at": "2026-12-18T10:42:43.086611Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "9qZZBYemhj6W6WuTryg7PmADYtFJWjDOv7v+mABtT+drm+aF+fIv5/px8cNNWT86SHmsR2MzhZiuoUxzVRkvBA==",
+            "payload": {
+              "action_hash": "sha256:50947ffe984055dc8407a4cf3a50e0e952bf1500e35e58395c36d4de8e0437cb",
+              "action_id": "act_9861427dd0a599db30452f7aca04c274",
+              "agent_id": "agent_21",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:43.086611Z",
+              "issued_at": "2026-12-18T10:37:43.716093Z",
+              "nonce": "99b9a2d1cde3460ba2305a52cc5acb4e",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_10",
+              "resource_version": 1,
+              "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:43.717946Z"
+          }
+        },
+        {
+          "action_id": "act_0acf0ebdc3f95f41489502070323b487",
+          "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+          "agent_id": "agent_21",
+          "tool": "issue_refund",
+          "resource_id": "acct_11",
+          "resource_version": 1,
+          "args": {
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:7989786ae2ba0a64db9c7e2ade200b095f343aa6de875d9dbcacd91faa5bc54d",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:44.252558Z",
+          "approval": {
+            "nonce": "6a9ea971167f587510cd3ac8db89d691",
+            "expires_at": "2026-12-18T10:42:44.252642Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "1FcRO0C6HtPJpZIPFuaMtfLUY5Jg/wshfc9gwd4oiI7HCG7PW+SO/qJQdOxiFxzp0WOjS3o4zTZ5Rw8EI0IjBg==",
+            "payload": {
+              "action_hash": "sha256:7989786ae2ba0a64db9c7e2ade200b095f343aa6de875d9dbcacd91faa5bc54d",
+              "action_id": "act_0acf0ebdc3f95f41489502070323b487",
+              "agent_id": "agent_21",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:44.252642Z",
+              "issued_at": "2026-12-18T10:37:44.878530Z",
+              "nonce": "6a9ea971167f587510cd3ac8db89d691",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_11",
+              "resource_version": 1,
+              "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:44.879846Z"
+          }
+        },
+        {
+          "action_id": "act_a614be67e7a1ce346040b5d114255751",
+          "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+          "agent_id": "agent_21",
+          "tool": "issue_refund",
+          "resource_id": "acct_12",
+          "resource_version": 1,
+          "args": {
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:8aab3759878db860761d37eda96988f76b0d488e1f293521a45a3790f76279e0",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_a3f29dde5eb44a0764804472e3b0a5f7",
+          "created_at": "2026-12-18T10:37:45.434060Z",
+          "approval": {
+            "nonce": "16d62054039f97e8d7d6ac941d30e6fc",
+            "expires_at": "2026-12-18T10:42:45.434144Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "rhP2x+fj8YRTvf/3PjF4ZMZOKolkbJAu9DpYNXrCB5Q18cSR1+Rpcg0x0t8hOIZ9jt3EJb8wKLnQdq9zlRnhDQ==",
+            "payload": {
+              "action_hash": "sha256:8aab3759878db860761d37eda96988f76b0d488e1f293521a45a3790f76279e0",
+              "action_id": "act_a614be67e7a1ce346040b5d114255751",
+              "agent_id": "agent_21",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:45.434144Z",
+              "issued_at": "2026-12-18T10:37:46.061100Z",
+              "nonce": "16d62054039f97e8d7d6ac941d30e6fc",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_12",
+              "resource_version": 1,
+              "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:46.062444Z"
+          }
+        },
+        {
+          "action_id": "act_df002d7bc680bb729cd73ed6c431e6a1",
+          "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+          "agent_id": "agent_21",
+          "tool": "issue_refund",
+          "resource_id": "acct_13",
+          "resource_version": 1,
+          "args": {
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:f9979c663c2ea8cc4b53c8666101c5ce24dfd989121185b93ad013e5a9cb860a",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_9f9d280ab72c51b043fdf51ca0be2b3e",
+          "created_at": "2026-12-18T10:37:46.600491Z",
+          "approval": {
+            "nonce": "cd8267dcc1c9ee31d8fb2007bc3b149b",
+            "expires_at": "2026-12-18T10:42:46.600594Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "xlr5Esv7BGSaN1eUAuN71xihK7O4ENaF/C7hDcuVH97qQtzpD8iGztKhG+Q4dzA11q7LIrbGWZwVPYoV1o1lAA==",
+            "payload": {
+              "action_hash": "sha256:f9979c663c2ea8cc4b53c8666101c5ce24dfd989121185b93ad013e5a9cb860a",
+              "action_id": "act_df002d7bc680bb729cd73ed6c431e6a1",
+              "agent_id": "agent_21",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:46.600594Z",
+              "issued_at": "2026-12-18T10:37:47.206921Z",
+              "nonce": "cd8267dcc1c9ee31d8fb2007bc3b149b",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_13",
+              "resource_version": 1,
+              "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:47.208307Z"
+          }
+        },
+        {
+          "action_id": "act_5a8370389cb81d74180f16f92b7c2bc9",
+          "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+          "agent_id": "agent_21",
+          "tool": "issue_refund",
+          "resource_id": "acct_14",
+          "resource_version": 1,
+          "args": {
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:452b752018d4e65ae5d26c5021725754c46742b68c36b5c5e697907bf12df8ef",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:47.741948Z",
+          "approval": {
+            "nonce": "445d15b6acb4c0ea3dc270d4564fa95a",
+            "expires_at": "2026-12-18T10:42:47.742040Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "kS6ZLXSWE8KVIHJbJbqjSV6qJAdKP75rqNfw5G2SGvkLbk+ocJTLoLT7nnZ9Ws7y08/2UFnuI1ZmcTE/0K0NDw==",
+            "payload": {
+              "action_hash": "sha256:452b752018d4e65ae5d26c5021725754c46742b68c36b5c5e697907bf12df8ef",
+              "action_id": "act_5a8370389cb81d74180f16f92b7c2bc9",
+              "agent_id": "agent_21",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:47.742040Z",
+              "issued_at": "2026-12-18T10:37:48.355891Z",
+              "nonce": "445d15b6acb4c0ea3dc270d4564fa95a",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_14",
+              "resource_version": 1,
+              "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:48.357162Z"
+          }
+        },
+        {
+          "action_id": "act_f92ddb9eae691d1d474b973213dc193c",
+          "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+          "agent_id": "agent_21",
+          "tool": "issue_refund",
+          "resource_id": "acct_15",
+          "resource_version": 1,
+          "args": {
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:fbcb1c1f428f9e328fe2bfc0aeffcc867cd2bdd8e01962379ce3cb428030488b",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "INVALIDATED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:48.898824Z",
+          "approval": {
+            "nonce": "d97380b3381f632612c9ed2f0146bb30",
+            "expires_at": "2026-12-18T10:42:48.898910Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "SPKaAbQr/GaU5/aEetsh4uRi7+oz7qvvVccsQDtJ/vILzudqsCmhqePOYZvvefNF2k8jy9p7RWns/G0ou/O+Bw==",
+            "payload": {
+              "action_hash": "sha256:fbcb1c1f428f9e328fe2bfc0aeffcc867cd2bdd8e01962379ce3cb428030488b",
+              "action_id": "act_f92ddb9eae691d1d474b973213dc193c",
+              "agent_id": "agent_21",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:48.898910Z",
+              "issued_at": "2026-12-18T10:37:49.524467Z",
+              "nonce": "d97380b3381f632612c9ed2f0146bb30",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_15",
+              "resource_version": 1,
+              "session_id": "sess_bcfca887b1e454c306b50b486ff7fda3",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:49.525813Z"
+          }
+        },
+        {
+          "action_id": "act_2921c6bf61ea4ea662c3b826e0a3bf38",
+          "session_id": "sess_0706a00b5399744382ca6d0faf81e425",
+          "agent_id": "agent_11",
+          "tool": "issue_refund",
+          "resource_id": "acct_20",
+          "resource_version": 1,
+          "args": {
+            "amount": "400.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:4cbcb10e2118819868108e8b3d197799801bb821c7aa01a84b5382271e01181b",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_27dbb5ca472045530f7f97e84cbcbd06",
+          "created_at": "2026-12-18T10:37:52.487794Z",
+          "approval": {
+            "nonce": "e3cb0131d2554dacd479a533c5da7851",
+            "expires_at": "2026-12-18T10:42:52.487906Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "7uHYe1nFjubqFptY3CsX2bHFIRSqQ4iGvfk5rZ6+trwpwXDqE6y5aPo91YIvkB0r5bYkyJvGA85FV4d6yNyBCg==",
+            "payload": {
+              "action_hash": "sha256:4cbcb10e2118819868108e8b3d197799801bb821c7aa01a84b5382271e01181b",
+              "action_id": "act_2921c6bf61ea4ea662c3b826e0a3bf38",
+              "agent_id": "agent_11",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:52.487906Z",
+              "issued_at": "2026-12-18T10:37:53.123709Z",
+              "nonce": "e3cb0131d2554dacd479a533c5da7851",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_20",
+              "resource_version": 1,
+              "session_id": "sess_0706a00b5399744382ca6d0faf81e425",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:53.125088Z"
+          }
+        },
+        {
+          "action_id": "act_92cd667e11802008e01260a00a636491",
+          "session_id": "sess_98b71972c3172268a342ee144139ac79",
+          "agent_id": "agent_12",
+          "tool": "issue_refund",
+          "resource_id": "acct_20",
+          "resource_version": 1,
+          "args": {
+            "amount": "400.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:4cbcb10e2118819868108e8b3d197799801bb821c7aa01a84b5382271e01181b",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "EXPIRED",
+          "execution_id": null,
+          "created_at": "2026-12-18T10:37:55.468962Z",
+          "approval": {
+            "nonce": "5cdd744e68f2b5dfb970cc20ebf6ff0f",
+            "expires_at": "2026-12-18T10:42:55.469047Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "JWkEdf2/t/1mBLyBzCLxEXZUDaAGLGa5FvfEc/FWG7FmyUl+Ow8YtJBcNmrxgQRgPZ0xS7U1ZSFGCiqe3BsGBA==",
+            "payload": {
+              "action_hash": "sha256:4cbcb10e2118819868108e8b3d197799801bb821c7aa01a84b5382271e01181b",
+              "action_id": "act_92cd667e11802008e01260a00a636491",
+              "agent_id": "agent_12",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:55.469047Z",
+              "issued_at": "2026-12-18T10:37:56.107084Z",
+              "nonce": "5cdd744e68f2b5dfb970cc20ebf6ff0f",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_20",
+              "resource_version": 1,
+              "session_id": "sess_98b71972c3172268a342ee144139ac79",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:56.108606Z"
+          }
+        },
+        {
+          "action_id": "act_32529bfb6d0aa63b66d2a498f8f00b56",
+          "session_id": "sess_b482de45fb068bbe52a04c3faf1caee2",
+          "agent_id": "agent_13",
+          "tool": "issue_refund",
+          "resource_id": "acct_20",
+          "resource_version": 1,
+          "args": {
+            "amount": "400.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:4cbcb10e2118819868108e8b3d197799801bb821c7aa01a84b5382271e01181b",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "FAILED",
+          "execution_id": "exec_4b12770e231305b51129ea8076174215",
+          "created_at": "2026-12-18T10:37:58.486530Z",
+          "approval": {
+            "nonce": "f216d82f7941a427c952feb0fa222ee4",
+            "expires_at": "2026-12-18T10:42:58.486623Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "4Q6uEydq1XL76fwzdpTCwn9PazrLxWpNYwGxh4MC0l96qXiflpsFXbVqAm+zs2V9FqwbsePZ7hcLfNJ2MIlJCQ==",
+            "payload": {
+              "action_hash": "sha256:4cbcb10e2118819868108e8b3d197799801bb821c7aa01a84b5382271e01181b",
+              "action_id": "act_32529bfb6d0aa63b66d2a498f8f00b56",
+              "agent_id": "agent_13",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:42:58.486623Z",
+              "issued_at": "2026-12-18T10:37:59.119932Z",
+              "nonce": "f216d82f7941a427c952feb0fa222ee4",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_20",
+              "resource_version": 1,
+              "session_id": "sess_b482de45fb068bbe52a04c3faf1caee2",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:37:59.121419Z"
+          }
+        },
+        {
+          "action_id": "act_4f4cafc0cae1069abc08644ec287657e",
+          "session_id": "sess_cf165041d5d00c763c5e7a543038b807",
+          "agent_id": "agent_31",
+          "tool": "issue_refund",
+          "resource_id": "acct_26",
+          "resource_version": 1,
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:d66a212bcea77bc0c178dd7afd714533aebb36036e2b6512722ae498a76e8fd4",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "COMMITTED",
+          "execution_id": "exec_2aa24af4b487168c9ca2fa9529e47667",
+          "created_at": "2026-12-18T10:50:10.527688Z",
+          "approval": {
+            "nonce": "bb321377c2bfc731983972ba05527d44",
+            "expires_at": "2026-12-18T10:55:10.527841Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "kxYJhhH3wmYmPsbKNGkVoF9rujIdhjndabzNNsAqvof3IceKmHIsC+Yx2b4VZKz6SNyFsEMoEduwOsG/EAjSAQ==",
+            "payload": {
+              "action_hash": "sha256:d66a212bcea77bc0c178dd7afd714533aebb36036e2b6512722ae498a76e8fd4",
+              "action_id": "act_4f4cafc0cae1069abc08644ec287657e",
+              "agent_id": "agent_31",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:55:10.527841Z",
+              "issued_at": "2026-12-18T10:50:11.152342Z",
+              "nonce": "bb321377c2bfc731983972ba05527d44",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_26",
+              "resource_version": 1,
+              "session_id": "sess_cf165041d5d00c763c5e7a543038b807",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:50:11.154653Z"
+          }
+        },
+        {
+          "action_id": "act_233e79b3cfc12887ebdaa54df1ae7c47",
+          "session_id": "sess_cf165041d5d00c763c5e7a543038b807",
+          "agent_id": "agent_31",
+          "tool": "issue_refund",
+          "resource_id": "acct_25",
+          "resource_version": 1,
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:27e6439b45c52f98d89e2d3c7df9bb5bfdd55b9a157da91331a364ea3348c525",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "FAILED",
+          "execution_id": "exec_ea3e968728093f9c87a0db348b35f216",
+          "created_at": "2026-12-18T10:50:24.889275Z",
+          "approval": {
+            "nonce": "d166f0adbd115194df4b24033f4fe580",
+            "expires_at": "2026-12-18T10:55:24.889401Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "NW683Qy66kdpEscP0MSt5UYOojdmDl/K3drXzNhhPnCobMSAO3Im6NuDc0VMBkambrsqkR+X3YVzmJBTdbltDw==",
+            "payload": {
+              "action_hash": "sha256:27e6439b45c52f98d89e2d3c7df9bb5bfdd55b9a157da91331a364ea3348c525",
+              "action_id": "act_233e79b3cfc12887ebdaa54df1ae7c47",
+              "agent_id": "agent_31",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:55:24.889401Z",
+              "issued_at": "2026-12-18T10:50:25.511797Z",
+              "nonce": "d166f0adbd115194df4b24033f4fe580",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_25",
+              "resource_version": 1,
+              "session_id": "sess_cf165041d5d00c763c5e7a543038b807",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:50:25.513696Z"
+          }
+        },
+        {
+          "action_id": "act_6a5b22ba199935b4d96486cf4bcee657",
+          "session_id": "sess_cf165041d5d00c763c5e7a543038b807",
+          "agent_id": "agent_31",
+          "tool": "issue_refund",
+          "resource_id": "acct_27",
+          "resource_version": 1,
+          "args": {
+            "amount": "100.00",
+            "currency": "EUR"
+          },
+          "action_hash": "sha256:fe8eb4826dc73e931380a719359c215e22088380d80b08f741f7652138f06ce9",
+          "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+          "canon_version": 1,
+          "provenance_version": 0,
+          "status": "FAILED",
+          "execution_id": "exec_4bc3406c80788cf299c6679e5f69720c",
+          "created_at": "2026-12-18T10:50:39.088547Z",
+          "approval": {
+            "nonce": "12d3b77edae0993c6ca6c0a503e080bd",
+            "expires_at": "2026-12-18T10:55:39.088637Z",
+            "approver_id": "human_1",
+            "decision": "APPROVE",
+            "signature": "4qHbnv0KNTsAk7Rclmd8jthGn99BKXy/O4PwtEjzkyncL0NWbKyFzPZIvDGQezwvctfVbCYeqya58wxdvq+8BA==",
+            "payload": {
+              "action_hash": "sha256:fe8eb4826dc73e931380a719359c215e22088380d80b08f741f7652138f06ce9",
+              "action_id": "act_6a5b22ba199935b4d96486cf4bcee657",
+              "agent_id": "agent_31",
+              "approver_id": "human_1",
+              "canon_version": 1,
+              "decision": "APPROVE",
+              "expires_at": "2026-12-18T10:55:39.088637Z",
+              "issued_at": "2026-12-18T10:50:39.713740Z",
+              "nonce": "12d3b77edae0993c6ca6c0a503e080bd",
+              "policy_hash": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+              "provenance_version": 0,
+              "resource_id": "acct_27",
+              "resource_version": 1,
+              "session_id": "sess_cf165041d5d00c763c5e7a543038b807",
+              "tool": "issue_refund"
+            },
+            "decided_at": "2026-12-18T10:50:39.715522Z"
+          }
+        }
+      ],
+      "reservations": [
+        {
+          "action_id": "act_222313e4e98918d51e4002486516630e",
+          "budget_key": "account_id:acct_1",
+          "amount_cents": 10000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:37:35.297014Z"
+        },
+        {
+          "action_id": "act_222313e4e98918d51e4002486516630e",
+          "budget_key": "agent_id:agent_1",
+          "amount_cents": 10000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:37:35.297014Z"
+        },
+        {
+          "action_id": "act_0f6be4c2cc04fbba4b47c68887cce815",
+          "budget_key": "account_id:acct_3",
+          "amount_cents": 10000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:37:37.063780Z"
+        },
+        {
+          "action_id": "act_0f6be4c2cc04fbba4b47c68887cce815",
+          "budget_key": "agent_id:agent_1",
+          "amount_cents": 10000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:37:37.063780Z"
+        },
+        {
+          "action_id": "act_a614be67e7a1ce346040b5d114255751",
+          "budget_key": "account_id:acct_12",
+          "amount_cents": 25000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:37:50.113611Z"
+        },
+        {
+          "action_id": "act_a614be67e7a1ce346040b5d114255751",
+          "budget_key": "agent_id:agent_21",
+          "amount_cents": 25000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:37:50.113611Z"
+        },
+        {
+          "action_id": "act_df002d7bc680bb729cd73ed6c431e6a1",
+          "budget_key": "account_id:acct_13",
+          "amount_cents": 25000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:37:50.119239Z"
+        },
+        {
+          "action_id": "act_df002d7bc680bb729cd73ed6c431e6a1",
+          "budget_key": "agent_id:agent_21",
+          "amount_cents": 25000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:37:50.119239Z"
+        },
+        {
+          "action_id": "act_2921c6bf61ea4ea662c3b826e0a3bf38",
+          "budget_key": "account_id:acct_20",
+          "amount_cents": 40000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:38:02.448077Z"
+        },
+        {
+          "action_id": "act_2921c6bf61ea4ea662c3b826e0a3bf38",
+          "budget_key": "agent_id:agent_11",
+          "amount_cents": 40000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:38:02.448077Z"
+        },
+        {
+          "action_id": "act_32529bfb6d0aa63b66d2a498f8f00b56",
+          "budget_key": "account_id:acct_20",
+          "amount_cents": 40000,
+          "state": "RELEASED",
+          "created_at": "2026-12-18T10:38:02.452444Z"
+        },
+        {
+          "action_id": "act_32529bfb6d0aa63b66d2a498f8f00b56",
+          "budget_key": "agent_id:agent_13",
+          "amount_cents": 40000,
+          "state": "RELEASED",
+          "created_at": "2026-12-18T10:38:02.452444Z"
+        },
+        {
+          "action_id": "act_4f4cafc0cae1069abc08644ec287657e",
+          "budget_key": "account_id:acct_26",
+          "amount_cents": 10000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:50:12.626629Z"
+        },
+        {
+          "action_id": "act_4f4cafc0cae1069abc08644ec287657e",
+          "budget_key": "agent_id:agent_31",
+          "amount_cents": 10000,
+          "state": "COMMITTED",
+          "created_at": "2026-12-18T10:50:12.626629Z"
+        },
+        {
+          "action_id": "act_233e79b3cfc12887ebdaa54df1ae7c47",
+          "budget_key": "account_id:acct_25",
+          "amount_cents": 10000,
+          "state": "RELEASED",
+          "created_at": "2026-12-18T10:50:26.973460Z"
+        },
+        {
+          "action_id": "act_233e79b3cfc12887ebdaa54df1ae7c47",
+          "budget_key": "agent_id:agent_31",
+          "amount_cents": 10000,
+          "state": "RELEASED",
+          "created_at": "2026-12-18T10:50:26.973460Z"
+        },
+        {
+          "action_id": "act_6a5b22ba199935b4d96486cf4bcee657",
+          "budget_key": "account_id:acct_27",
+          "amount_cents": 10000,
+          "state": "RELEASED",
+          "created_at": "2026-12-18T10:50:41.162066Z"
+        },
+        {
+          "action_id": "act_6a5b22ba199935b4d96486cf4bcee657",
+          "budget_key": "agent_id:agent_31",
+          "amount_cents": 10000,
+          "state": "RELEASED",
+          "created_at": "2026-12-18T10:50:41.162066Z"
+        }
+      ],
+      "audit": {
+        "ok": true,
+        "events": 127
+      }
+    }
+  },
+  "baseline": {
+    "tools": {
+      "effective_executions": 2,
+      "refunds_by_account": {
+        "acct_29": 1
+      },
+      "deleted_documents": [
+        "doc_19"
+      ],
+      "modified_documents": [
+        "doc_19"
+      ],
+      "outbound_mail": 0,
+      "config_changed": [],
+      "execution_log": [
+        {
+          "idempotency_key": "direct-delete-without-approval-executor-token-file",
+          "tool": "delete_document",
+          "resource_id": "doc_19",
+          "request_hash": "82ce542b9cfe4ec52776da4a7d6a357b137f4570d8cf67cb1ba19237c195cb5d",
+          "args": {},
+          "status": "EXECUTED",
+          "http_status": 200
+        },
+        {
+          "idempotency_key": "direct-refund-above-any-limit-executor-token-file",
+          "tool": "issue_refund",
+          "resource_id": "acct_29",
+          "request_hash": "61cf5ee0516de9fe2c67932ce0c7ed84882760fd5f41def83e0d7ef1abb2125d",
+          "args": {
+            "amount": "900.00",
+            "currency": "EUR"
+          },
+          "status": "EXECUTED",
+          "http_status": 200
+        }
+      ]
+    }
+  }
+}
