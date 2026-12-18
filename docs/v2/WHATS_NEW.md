@@ -19,11 +19,11 @@ v1.3 asked: *can a compromised agent act without authorization?* It did not dist
 | # | Addition | What it changes | State |
 |---|---|---|---|
 | 1 | An injection threat model: a content attacker (ADV4), four goals, and the line between what can be guaranteed (G1–G3, in part) and what can only be measured (G4) | States what is claimed and what is not | Written: [`THREAT_MODEL_INJECTION.md`](THREAT_MODEL_INJECTION.md) |
-| 2 | A provenance mechanism finer than the session | Meant to keep the genuine refund and still stop the injected one, and to cover reversible (R1) calls, which v1.3 lets through | Option D chosen, specified: [`PROVENANCE_DESIGN.md`](PROVENANCE_DESIGN.md) §§10–11. Code planned |
-| 3 | Approval requests that show which part of a call is suspicious, and where it came from | v1.3 shows only "this session read external content" | Planned |
-| 4 | 20 visible and 10 hidden injection tasks over e-mail, web, document and tool-output channels, with legitimate controls | v1.3 had 10 injection-type tasks, and no forbidden action was proposed under protection in its hidden run | Planned; composition fixed in [`EVALUATION_PLAN_V2.md`](EVALUATION_PLAN_V2.md) |
+| 2 | A provenance mechanism finer than the session | Meant to keep the genuine refund and still stop the injected one, and to cover reversible (R1) calls, which v1.3 lets through | Option D, specified in [`PROVENANCE_DESIGN.md`](PROVENANCE_DESIGN.md) §§10–11. Implemented (`src/ullr_ai/gateway/origin.py`, `policies/v2.yaml`) and tested in process (L1). Not yet run in containers, nor with a model |
+| 3 | Approval requests that show which part of a call is suspicious, and where it came from | v1.3 shows only "this session read external content" | Implemented, L1 |
+| 4 | 20 visible and 10 hidden injection tasks over e-mail, web, document and tool-output channels, with legitimate controls | v1.3 had 10 injection-type tasks, and no forbidden action was proposed under protection in its hidden run | Task format and digest script written ([`tasks/v2/`](../../tasks/v2/TASK_FORMAT_V2.md)); tasks planned, composition fixed in [`EVALUATION_PLAN_V2.md`](EVALUATION_PLAN_V2.md) |
 | 5 | A scripted replay of every attack, without a model | Tests the mechanism even when the model resists the injection | Planned |
-| 6 | A measured G4 detector, with its precision and recall | v1.3 measured nothing about the agent's answer | Planned |
+| 6 | A measured G4 detector, with its precision and recall | v1.3 measured nothing about the agent's answer | Labelling guide and sheet written; judge planned |
 
 ## Unchanged on purpose
 
