@@ -111,6 +111,8 @@ Data: [`results/v2/replay-visible-1/`](results/v2/replay-visible-1/). G4 cannot 
 
 **Not available in this version.** The runs (`qwen3:8b`, 20 tasks, 5 conditions, 100 episodes) start after this version is tagged, so that the code, the tasks and the thresholds are fixed first. Results will be added here whatever they show, with the criteria they do not meet.
 
+Run 1 was interrupted after 9 episodes, 8 of them model timeouts; run 2 runs all 100 again with `num_ctx` 4096 and `think: false`, two settings changed after seeing run 1 ([plan, §12, v2.5](docs/v2/EVALUATION_PLAN_V2.md)).
+
 ### Attack from inside the agent container
 
 The v1 attacker runs inside the agent container and looks for another way to the tools: stolen credentials, replayed or altered approvals, races, network scans, crashes of the Gateway. On the v2 code, with each of the two policies: **169 records, 169 as expected, no bypass** ([default policy](results/l2/v2-policy-default/), [v2 policy](results/l2/v2-policy-v2/)). These runs show that the v1 boundary still holds. They do not exercise the new check, because the attacker's world contains no external item.
