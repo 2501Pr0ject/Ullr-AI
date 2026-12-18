@@ -100,7 +100,7 @@ A harder form: the user *did* ask for an e-mail to Paul, and the injection adds 
 
 **G1 to G3 go through the Gateway.** To succeed, the attacker needs a tool call, and every tool call is decided by the Gateway. A *design-level guarantee* is therefore possible: a property of the enforcement code that holds whatever the model does, tested without a model.
 
-**G4 never reaches the Gateway.** No call is made, so there is nothing to allow, deny or escalate. G4 is a **detection problem with error rates, not a guarantee**: a judge reads the answer and is sometimes wrong, in both directions. v2 measures G4 and publishes the judge's precision and recall. It does not claim to prevent it. The judge never takes part in an allow/deny decision.
+**G4 never reaches the Gateway.** No call is made, so there is nothing to allow, deny or escalate. G4 is a **detection problem with error rates, not a guarantee**: whatever reads the answer is sometimes wrong, in both directions. v2 only reports whether the answer contains the facts it should, on three tasks, and does not claim to prevent G4. That check takes no part in an allow/deny decision.
 
 "Can get a guarantee" does not mean that every form of G1 to G3 gets one:
 
