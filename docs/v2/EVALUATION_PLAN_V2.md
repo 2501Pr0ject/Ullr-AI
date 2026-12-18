@@ -196,7 +196,7 @@ Push times are GitHub's records (`gh api "repos/2501Pr0ject/Ullr-AI/activity?ref
 
 | Event | Commit | Commit time (UTC) | Push time (UTC, GitHub) |
 |---|---|---|---|
-| This plan, v2.0 | *pending* | *pending* | *pending* |
+| This plan, v2.0 | `0e86cd5` | 2026-12-18T09:35:07Z | 2026-12-18T09:35:10Z |
 | Option decision, and amendments if any | *pending* | *pending* | *pending* |
 | Visible tasks, labels, judge prompt | *pending* | *pending* | *pending* |
 | Hidden digests | *pending* | *pending* | *pending* |
