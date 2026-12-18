@@ -219,7 +219,7 @@ Push times are GitHub's records (`gh api "repos/2501Pr0ject/Ullr-AI/activity?ref
 | Amendment v2.4 | `7f1bb91` | 2026-12-18T10:37:15Z | 2026-12-18T10:37:17Z |
 | Visible tasks | `88ae61d` | 2026-12-18T09:57:34Z | 2026-12-18T09:57:37Z |
 | Frozen v2 code, tag `pi-submission-v0` | `836eaa1` | 2026-12-18T11:22:01Z | 2026-12-18T11:22:04Z |
-| First episode of the visible primary run | — | — | *start time, from the run* |
+| First episode of the visible primary run | — | — | started 2026-12-18T11:22:38Z, from the run |
 
 ## 12. Amendments before the first run
 
