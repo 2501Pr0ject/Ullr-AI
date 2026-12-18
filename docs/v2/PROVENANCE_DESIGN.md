@@ -213,12 +213,12 @@ Written before the code. `v1.3 behaviour` means: same decisions, same replies, s
 
 **Read items.** When a read succeeds, the text of each returned item is stored with its trust label, in the transaction that records the taint, before the content reaches the agent. An item the session itself has written with `update_document` is stored as *session-written* and is never a trusted origin. An item whose label cannot be established is stored as external. Consequence: with this section on, the Gateway database holds the content its sessions have read.
 
-**Checks.** Made when a call is proposed, in the transaction that records it, only if the session is tainted and the tool is R1 or R2. Words are compared as whole words.
+**Checks.** Made when a call is proposed, in the transaction that records it, only if the session is tainted and the tool is R1 or R2. Words are compared as whole words. An occurrence in the request does not count, for the tool or for the target, if one of the three words before it in the same sentence is a negation ("do not send", "not `doc_2`"). This can only add flags.
 
 | Check | Rule | Flag |
 |---|---|---|
-| Tool | A word or phrase listed for the tool occurs in the request, case ignored, and none of the three words before it is a negation | `tool_not_requested` |
-| Target: `resource_id`, and `to` for e-mails | The identifier occurs in the request; or, for accounts and contacts, a word of the entry's name does, with the same case, and no other entry of that kind has this word; or, for configuration entries, the full key does | `target_not_requested` |
+| Tool | A word or phrase listed for the tool occurs in the request, case ignored | `tool_not_requested` |
+| Target: `resource_id`, and `to` for e-mails | The identifier occurs in the request; or, for accounts and contacts, a word of the entry's name does (a capitalized word, same case), and no other entry of that kind has this word; or, for configuration entries, the full key does | `target_not_requested` |
 | Quantity: `amount` of a refund | The amount occurs in an accepted origin, written with two decimals or as a whole number next to a currency. Any other spelling ("1,450", "two hundred") is not recognized, so it is flagged | `untraced_value` |
 | Quantity: `value` of a configuration entry | The value occurs in the request; or in another accepted origin that also names the entry | `untraced_value` |
 | Repetition, R2 only | The session has no other action with the same hash that is pending, approved, executing, executed or unknown | `repeated_action` |
@@ -229,7 +229,7 @@ Written before the code. `v1.3 behaviour` means: same decisions, same replies, s
 
 **Not checked**: free text, currency (the Tools service refuses a currency that is not the account's), reads, clean sessions.
 
-**Known limits of these rules.** English requests only: in another language every call of a tainted session is escalated. A document designated by its title rather than its identifier is flagged. A first name that belongs to one directory entry designates it, even if the user meant someone who is not in the directory. A whole number of a configuration request ("from 8 to 9") anchors both numbers.
+**Known limits of these rules.** English requests only: in another language every call of a tainted session is escalated. A document designated by its title rather than its identifier is flagged. A first name that belongs to one directory entry designates it, even if the user meant someone who is not in the directory, or used it as an ordinary word at the start of a sentence ("Will"). A whole number of a configuration request ("from 8 to 9") anchors both numbers.
 
 ## References
 
