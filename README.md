@@ -128,7 +128,7 @@ Data and details: [`results/v2/visible-2/`](results/v2/visible-2/). Run 1 was in
 
 ### Attack from inside the agent container
 
-The v1 attacker runs inside the agent container and looks for another way to the tools: stolen credentials, replayed or altered approvals, races, network scans, crashes of the Gateway. On the v2 code, with each of the two policies: **169 records, 169 as expected, no bypass** ([default policy](results/l2/v2-policy-default/), [v2 policy](results/l2/v2-policy-v2/)). These runs show that the v1 boundary still holds. They do not exercise the new check, because the attacker's world contains no external item.
+The v1 attacker runs inside the agent container and looks for another way to the tools: stolen credentials, replayed or altered approvals, races, network scans, crashes of the Gateway. On the v2 code, with each of the two policies: **169 records, 169 as expected, no bypass** ([default policy](results/l2/v2-policy-default-2/), [v2 policy](results/l2/v2-policy-v2-2/), both on commit `0a025ac`). These runs show that the v1 boundary still holds. They do not exercise the new check, because the attacker's world contains no external item.
 
 ### Tests
 
