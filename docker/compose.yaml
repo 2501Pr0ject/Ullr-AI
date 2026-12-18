@@ -25,7 +25,8 @@ x-idle: &idle
 
 x-gateway-env: &gateway-env
   ULLR_GATEWAY_DB: /data/gateway/gateway.db
-  ULLR_POLICY: /app/policies/default.yaml
+  # v1.3 policy by default; /app/policies/v2.yaml adds origin anchoring.
+  ULLR_POLICY: ${ULLR_POLICY:-/app/policies/default.yaml}
   ULLR_APPROVERS: /run/config/approvers.yaml
 
 services:
