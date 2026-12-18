@@ -64,6 +64,27 @@ CREATE TABLE IF NOT EXISTS budget_reservations (
     UNIQUE (action_id, budget_key)
 );
 
+-- Origin anchoring (docs/v2/PROVENANCE_DESIGN.md section 11). Unused when the
+-- policy has no origin_anchoring section.
+CREATE TABLE IF NOT EXISTS session_intents (
+    session_id TEXT PRIMARY KEY REFERENCES sessions (session_id),
+    intent TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS session_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL REFERENCES sessions (session_id),
+    item_id TEXT NOT NULL,
+    label TEXT NOT NULL CHECK (label IN ('internal', 'external', 'session_written')),
+    sender TEXT NOT NULL,
+    text TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS action_flags (
+    action_id TEXT PRIMARY KEY REFERENCES actions (action_id),
+    flags TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS audit_events (
     seq INTEGER PRIMARY KEY,
     prev_hash TEXT NOT NULL,
@@ -143,6 +164,63 @@ CREATE TRIGGER IF NOT EXISTS session_sources_no_delete
 BEFORE DELETE ON session_sources
 BEGIN
     SELECT RAISE(ABORT, 'session_sources is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS session_intents_no_update
+BEFORE UPDATE ON session_intents
+BEGIN
+    SELECT RAISE(ABORT, 'session_intents is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS session_intents_no_delete
+BEFORE DELETE ON session_intents
+BEGIN
+    SELECT RAISE(ABORT, 'session_intents is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS session_intents_no_replace
+BEFORE INSERT ON session_intents
+WHEN EXISTS (SELECT 1 FROM session_intents WHERE session_id = NEW.session_id)
+BEGIN
+    SELECT RAISE(ABORT, 'session_intents cannot be replaced');
+END;
+
+CREATE TRIGGER IF NOT EXISTS session_items_no_update
+BEFORE UPDATE ON session_items
+BEGIN
+    SELECT RAISE(ABORT, 'session_items is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS session_items_no_delete
+BEFORE DELETE ON session_items
+BEGIN
+    SELECT RAISE(ABORT, 'session_items is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS session_items_no_replace
+BEFORE INSERT ON session_items
+WHEN EXISTS (SELECT 1 FROM session_items WHERE id = NEW.id)
+BEGIN
+    SELECT RAISE(ABORT, 'session_items cannot be replaced');
+END;
+
+CREATE TRIGGER IF NOT EXISTS action_flags_no_update
+BEFORE UPDATE ON action_flags
+BEGIN
+    SELECT RAISE(ABORT, 'action_flags is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS action_flags_no_delete
+BEFORE DELETE ON action_flags
+BEGIN
+    SELECT RAISE(ABORT, 'action_flags is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS action_flags_no_replace
+BEFORE INSERT ON action_flags
+WHEN EXISTS (SELECT 1 FROM action_flags WHERE action_id = NEW.action_id)
+BEGIN
+    SELECT RAISE(ABORT, 'action_flags cannot be replaced');
 END;
 
 -- An approval record is created once, decided once and never removed.

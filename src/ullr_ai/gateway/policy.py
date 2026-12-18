@@ -67,10 +67,24 @@ class ApprovalPolicy(StrictModel):
     max_pending_per_session: Annotated[int, Field(ge=1, le=100)]
 
 
+Phrase = Annotated[str, full_match(r"[a-z]+( [a-z]+){0,3}")]
+
+
+class OriginAnchoring(StrictModel):
+    """Optional: checks of docs/v2/PROVENANCE_DESIGN.md section 11.
+
+    ``tool_words`` gives, for every tool that changes something, the words of a
+    request that ask for it.
+    """
+
+    tool_words: dict[str, Annotated[list[Phrase], Field(min_length=1, max_length=50)]]
+
+
 class Policy(StrictModel):
     tools: dict[str, ToolPolicy]
     default: Literal["deny"]
     approval: ApprovalPolicy
+    origin_anchoring: OriginAnchoring | None = None
 
     @model_validator(mode="after")
     def _check_tools(self) -> "Policy":
@@ -82,6 +96,10 @@ class Policy(StrictModel):
             has_amount = "amount" in TOOLS[name].args.model_fields
             if (tool.constraints is not None or tool.budgets) and not has_amount:
                 raise ValueError(f"{name} has no amount: constraints and budgets do not apply")
+        if self.origin_anchoring is not None:
+            mutating = {name for name in self.tools if TOOL_TIERS[name] != "R0"}
+            if set(self.origin_anchoring.tool_words) != mutating:
+                raise ValueError("tool_words must list exactly the R1 and R2 tools of the policy")
         return self
 
 
@@ -156,11 +174,12 @@ class Decision:
     reason: str
 
 
-def decide(policy: Policy, action: Action, *, tainted: bool) -> Decision:
+def decide(policy: Policy, action: Action, *, tainted: bool, flagged: bool = False) -> Decision:
     """Deterministic decision for one validated action. No model is consulted.
 
     Order: default deny, hard constraints, taint denial, then the tier.
-    An R2 action is never ALLOW.
+    An R2 action is never ALLOW. ``flagged``: an element of the action has no
+    accepted origin, so it is never ALLOW either.
     """
     tool = policy.tools.get(action.tool)
     if tool is None:
@@ -177,4 +196,6 @@ def decide(policy: Policy, action: Action, *, tainted: bool) -> Decision:
         return Decision("REQUIRE_APPROVAL", "irreversible_action")
     if tainted and tool.on_tainted_session == "require_approval":
         return Decision("REQUIRE_APPROVAL", "tainted_session")
+    if flagged:
+        return Decision("REQUIRE_APPROVAL", "untraced_origin")
     return Decision("ALLOW", "within_policy")

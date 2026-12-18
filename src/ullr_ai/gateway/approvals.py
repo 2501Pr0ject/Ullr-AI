@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from ullr_ai.gateway import provenance, signing
+from ullr_ai.gateway import origin, provenance, signing
 from ullr_ai.gateway.policy import TOOL_TIERS, load_yaml_strict
 
 _AGENT_ID = re.compile(r"agent_[0-9]{1,8}")
@@ -129,6 +129,8 @@ def request_view(conn: sqlite3.Connection, record: dict[str, Any]) -> dict[str, 
     carried under a name that says what it is: an unverified statement.
     """
     observed = provenance.snapshot(conn, record["session_id"])
+    # Present only if the origin of the action was examined when it was proposed.
+    flags = origin.flags_of(conn, record["action_id"])
     return {
         "request": {field: record[field] for field in BOUND_FIELDS}
         | {"expires_at": record["expires_at"]},
@@ -141,4 +143,4 @@ def request_view(conn: sqlite3.Connection, record: dict[str, Any]) -> dict[str, 
             "version": observed.version,
             "external_sources": list(observed.sources),
         },
-    }
+    } | ({} if flags is None else {"origin": {"flags": flags}})

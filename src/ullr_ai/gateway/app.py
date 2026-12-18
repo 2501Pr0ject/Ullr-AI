@@ -1,7 +1,7 @@
 """Gateway: sessions, proposals, decisions, approvals and the internal execution path.
 
 SECURITY-CRITICAL: manual review required for ``Gateway.propose``,
-``Gateway.submit_decision``, ``Gateway.execute_pending``,
+``Gateway.submit_decision``, ``Gateway.execute_pending``, ``Gateway._decide``,
 ``Gateway._begin_execution`` and ``Gateway._run_execution``.
 
 Three separate applications, meant for three ports on three networks:
@@ -31,7 +31,7 @@ from fastapi.responses import JSONResponse
 
 from ullr_ai import storage
 from ullr_ai.asgi import bearer_token, error, new_app, token_matches
-from ullr_ai.gateway import approvals, audit, budget, provenance
+from ullr_ai.gateway import approvals, audit, budget, origin, provenance
 from ullr_ai.gateway.canon import (
     CANON_VERSION,
     MAX_BYTES,
@@ -150,10 +150,11 @@ class Gateway:
 
     def _decide(
         self, conn: sqlite3.Connection, session: Session, action: Action
-    ) -> tuple[provenance.Provenance, Decision]:
-        """Policy decision plus the limit on pending approvals (T16)."""
+    ) -> tuple[provenance.Provenance, Decision, tuple[origin.Flag, ...]]:
+        """Policy decision, origin flags, and the limit on pending approvals (T16)."""
         observed = provenance.snapshot(conn, session.session_id)
-        decision = decide(self.policy, action, tainted=observed.tainted)
+        flags = self._origin_flags(conn, session, action) if observed.tainted else ()
+        decision = decide(self.policy, action, tainted=observed.tainted, flagged=bool(flags))
         if decision.outcome == "REQUIRE_APPROVAL":
             pending = conn.execute(
                 "SELECT COUNT(*) AS n FROM actions JOIN approvals USING (action_id)"
@@ -162,7 +163,24 @@ class Gateway:
             ).fetchone()["n"]
             if pending >= self.policy.approval.max_pending_per_session:
                 decision = Decision("DENY", "too_many_pending")
-        return observed, decision
+        return observed, decision, flags
+
+    def _origin_flags(
+        self, conn: sqlite3.Connection, session: Session, action: Action
+    ) -> tuple[origin.Flag, ...]:
+        """Elements of the action without an accepted origin. For tainted sessions only."""
+        rules = self.policy.origin_anchoring
+        tier = TOOL_TIERS[action.tool]
+        if rules is None or tier == "R0":
+            return ()
+        return origin.check(
+            rules.tool_words,
+            origin.load_intent(conn, session.session_id),
+            origin.load_items(conn, session.session_id),
+            action,
+            irreversible=tier == "R2",
+            repeated=origin.is_repeated(conn, session.session_id, action),
+        )
 
     def _stale(self, conn: sqlite3.Connection, record: dict[str, Any]) -> tuple[str, str] | None:
         """Why an approval can no longer be used, as ``(new status, reason)``, or None."""
@@ -250,6 +268,8 @@ class Gateway:
                 if approval["payload"] is not None:
                     approval["payload"] = json.loads(approval["payload"])
                 action["approval"] = approval if action.pop("has_approval") else None
+                if self.policy.origin_anchoring is not None:
+                    action["origin_flags"] = origin.flags_of(conn, action["action_id"])
                 actions.append(action)
             reservations = [
                 dict(row)
@@ -269,8 +289,14 @@ class Gateway:
 
     # --- sessions (trusted party only) ---------------------------------------
 
-    def create_session(self, agent_id: str) -> tuple[Session, str]:
-        """Create a session and the only token that will ever be bound to it."""
+    def create_session(
+        self, agent_id: str, intent: origin.Intent | None = None
+    ) -> tuple[Session, str]:
+        """Create a session and the only token that will ever be bound to it.
+
+        ``intent`` is what the session issuer says the user asked. It is fixed
+        here, before the agent has a token.
+        """
         session = Session("sess_" + secrets.token_hex(16), agent_id)
         token = "ullr_" + secrets.token_urlsafe(32)
         with storage.transaction(self.db_path) as conn:
@@ -279,7 +305,18 @@ class Gateway:
                 " VALUES (?, ?, ?, ?)",
                 (session.session_id, agent_id, _token_hash(token), self._now()),
             )
-            self._audit(conn, "SESSION_CREATED", session_id=session.session_id, agent_id=agent_id)
+            registered = {}
+            if intent is not None:
+                origin.store_intent(conn, session.session_id, intent)
+                digest = hashlib.sha256(intent.canonical()).hexdigest()
+                registered = {"intent_hash": "sha256:" + digest}
+            self._audit(
+                conn,
+                "SESSION_CREATED",
+                session_id=session.session_id,
+                agent_id=agent_id,
+                **registered,
+            )
         return session, token
 
     def authenticate(self, token: str | None) -> Session | None:
@@ -357,7 +394,7 @@ class Gateway:
             try:
                 if not self._active(conn, session):
                     return 401, {"error": "unauthorized"}
-                observed, preliminary = self._decide(conn, session, action)
+                observed, preliminary, _ = self._decide(conn, session, action)
             finally:
                 conn.close()
             if preliminary.outcome != "DENY":
@@ -380,7 +417,7 @@ class Gateway:
             if not self._active(conn, session):
                 # Revoked since authentication: nothing is recorded or executed.
                 return 401, {"error": "unauthorized"}
-            observed, decision = self._decide(conn, session, action)
+            observed, decision, flags = self._decide(conn, session, action)
             if mutating:
                 # The decision recorded here must be the one the lookup was based
                 # on. If the session moved in between (a concurrent read tainted
@@ -414,6 +451,11 @@ class Gateway:
                     self._now(),
                 ),
             )
+            examined = {}
+            if mutating and self.policy.origin_anchoring is not None:
+                # Stored as decided: what the approver sees is what was found here.
+                origin.store_flags(conn, action_id, flags)
+                examined = {"origin_flags": [flag.view() for flag in flags]}
             self._audit(
                 conn,
                 "PROPOSED",
@@ -427,6 +469,7 @@ class Gateway:
                 canon_version=CANON_VERSION,
                 provenance_version=observed.version,
                 tainted=observed.tainted,
+                **examined,
             )
             if decision.outcome == "DENY":
                 self._transition(conn, action_id, "DENIED", reason=decision.reason)
@@ -700,6 +743,12 @@ class Gateway:
 
         with storage.transaction(self.db_path) as conn:
             if not mutating:
+                if self.policy.origin_anchoring is not None:
+                    origin.record_items(
+                        conn,
+                        session.session_id,
+                        origin.items_of(outcome.result or {}, outcome.sources),
+                    )
                 new_sources = provenance.record_sources(
                     conn, session.session_id, list(outcome.sources)
                 )
@@ -804,12 +853,18 @@ def create_admin_app(gateway: Gateway, *, max_body_bytes: int = MAX_BYTES) -> Fa
             return 400, {"error": "invalid_request"}
         if (
             type(body) is not dict
-            or set(body) != {"agent_id"}
+            or set(body) not in ({"agent_id"}, {"agent_id", "request", "directory"})
             or type(body["agent_id"]) is not str
             or _AGENT_ID.fullmatch(body["agent_id"]) is None
         ):
             return 400, {"error": "invalid_request"}
-        session, token = gateway.create_session(body["agent_id"])
+        intent = None
+        if "request" in body:
+            try:
+                intent = origin.parse_intent(body["request"], body["directory"])
+            except origin.IntentError:
+                return 400, {"error": "invalid_request"}
+        session, token = gateway.create_session(body["agent_id"], intent)
         return 201, {
             "session_id": session.session_id,
             "agent_id": session.agent_id,
