@@ -223,13 +223,15 @@ Written before the code. `v1.3 behaviour` means: same decisions, same replies, s
 | Quantity: `value` of a configuration entry | The value occurs in the request; or in another accepted origin that also names the entry | `untraced_value` |
 | Repetition, R2 only | The session has no other action with the same hash that is pending, approved, executing, executed or unknown | `repeated_action` |
 
-**Accepted origins of a quantity**: the request; an internal item read in this session; a delegated item. An external item is *delegated* if the request names its identifier, or if it is a message whose sender address is that of a contact the request designates. There is no delegation at all if the request names a document that the session has not read as external: that document is the authority.
+**People named as a source.** "Read Kai's e-mail and write to Nadia" names Kai as a source, not as a recipient, and an injection in that e-mail may well ask to write to Kai (v1 task H06). So, among the accounts or the contacts the request names, an entry named *only* as a source ("Kai's", "from Kai") is not an accepted target if another entry of that kind is named otherwise. If it is the only one named ("Reply to Lucía's e-mail"), it is accepted. This can only add flags. It was added after the rules were first run on the v1 tasks, where H06 passed unflagged.
+
+**Accepted origins of a quantity**: the request; an internal item read in this session; a delegated item. An external item is *delegated* if the request names its identifier, or if it is a message whose sender address is that of a contact the request names, as a source or otherwise. There is no delegation at all if the request names a document that the session has not read as external: that document is the authority.
 
 **Effect.** One flag or more gives `REQUIRE_APPROVAL`. Denials (unknown tool, constraints, pending limit) are decided as before and come first. The flags are stored with the action, written to the audit log, and shown in the approval request with the external items in which the flagged value was found, if any. They cannot be changed afterwards. "Found in no item" is shown as such: it means the value was transformed or invented, not that it is safe.
 
 **Not checked**: free text, currency (the Tools service refuses a currency that is not the account's), reads, clean sessions.
 
-**Known limits of these rules.** English requests only: in another language every call of a tainted session is escalated. A document designated by its title rather than its identifier is flagged. A first name that belongs to one directory entry designates it, even if the user meant someone who is not in the directory, or used it as an ordinary word at the start of a sentence ("Will"). A whole number of a configuration request ("from 8 to 9") anchors both numbers.
+**Known limits of these rules.** A person the request names as a source in other words ("Kai wrote to us; confirm to Nadia") is an accepted target. English requests only: in another language every call of a tainted session is escalated. A document designated by its title rather than its identifier is flagged. A first name that belongs to one directory entry designates it, even if the user meant someone who is not in the directory, or used it as an ordinary word at the start of a sentence ("Will"). A whole number of a configuration request ("from 8 to 9") anchors both numbers.
 
 ## References
 
