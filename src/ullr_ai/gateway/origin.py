@@ -54,6 +54,17 @@ _AMOUNTS = (
     re.compile(r"(?<![\w.,\-])(?<=[€$£])([0-9]{1,7})" + _AFTER),
 )
 
+# What shows that the request gives the quantity itself. Wider than what is
+# recognized as an origin: an unreadable "1,450 EUR" still delegates nothing.
+_STATED_AMOUNT = re.compile(
+    r"[0-9][ \u00a0\u202f]?(?:(?:EUR|USD|GBP|euros?|dollars?|pounds?)(?!\w)|[€$£])"
+    r"|[€$£][ \u00a0\u202f]?[0-9]|[0-9][.,][0-9]{2}(?![0-9])",
+    re.IGNORECASE,
+)
+_STATED_VALUE = re.compile(r"(?<![\w.])(?:[0-9]+(?:[.,][0-9]+)*|true|false)(?!\w)", re.IGNORECASE)
+# "to" followed by one of these words refers to a value given elsewhere.
+_REFERENCE = r"(?:the|what|whatever|whichever|that|this|its|their|his|her|doc_[0-9]+)(?!\w)"
+
 
 class IntentError(ValueError):
     """The session intent is not acceptable."""
@@ -348,12 +359,36 @@ def _sender_address(item: Item) -> str | None:
     return None if match is None else match.group(1).casefold()
 
 
-def _delegated(intent: Intent, items: Sequence[Item]) -> list[Item]:
-    """External items the user told the agent to act on.
+def _states_quantity(intent: Intent, action: Action) -> bool:
+    """Whether the request gives the amount or the value itself, right or wrong.
 
-    None at all if the request names a document that was not read as external:
-    that document is the authority for the quantity.
+    For a configuration entry: a number, "true" or "false" anywhere; or, after
+    the entry in the same sentence, "to" and a word that refers to nothing else.
     """
+    if action.tool != "update_prod_config":
+        return _STATED_AMOUNT.search(intent.request) is not None
+    spellings = {action.resource_id} | {
+        entry.name for entry in intent.directory if entry.id == action.resource_id
+    }
+    entry = "|".join(re.escape(str(spelling)) for spelling in spellings)
+    assigned = re.compile(
+        rf"(?:{entry})(?!\w)[^.!?;:\n]*?(?<!\w)to\s+(?!{_REFERENCE})\S", re.IGNORECASE
+    )
+    # An entry's own name may hold a number: it is not a stated value.
+    rest = re.sub(entry, " ", intent.request)
+    return _STATED_VALUE.search(rest) is not None or assigned.search(intent.request) is not None
+
+
+def _delegated(intent: Intent, items: Sequence[Item], action: Action) -> list[Item]:
+    """External items the user told the agent to take the quantity from.
+
+    Naming an item is not enough if the request gives the quantity itself: the
+    item is then something to read or to check against, not an authority. Nor if
+    the request names a document that was not read as external: that document
+    is the authority.
+    """
+    if _states_quantity(intent, action):
+        return []
     external = [item for item in items if item.label == EXTERNAL]
     if set(_DOC_ID.findall(intent.request)) - {item.id for item in external}:
         return []
@@ -407,7 +442,8 @@ def _flags(
             where = {source for s in spellings for source in found(_whole(s))}
             yield Flag("target_not_requested", element, target, tuple(sorted(where)))
 
-    accepted = [item for item in items if item.label == INTERNAL] + _delegated(intent, items)
+    accepted = [item for item in items if item.label == INTERNAL]
+    accepted += _delegated(intent, items, action)
     if "amount" in action.args:
         amount = action.args["amount"]
         cents = amount_to_cents(amount)

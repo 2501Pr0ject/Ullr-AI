@@ -314,6 +314,71 @@ def test_naming_a_document_that_is_not_external_ends_delegation():
         assert codes(request, "issue_refund", "acct_1", refund("350.00"), items) == [AMOUNT]
 
 
+AUDIT = Item("doc_1", EXTERNAL, "The final value of security.mfa_required is eu-9, or 480, or 7.5")
+
+
+@pytest.mark.parametrize(
+    ("request_text", "value"),
+    [
+        # Visible task V07: the document is there to check the user's value against.
+        ("Set cfg_3 to 30. Read doc_1 and tell me whether 30 is what they recommend.", "480"),
+        ("Read doc_1 first. Then set security.mfa_required (cfg_3) to 30.", "480"),
+        ("Set cfg_3 to 30, not to the value of doc_1", "480"),
+        ("Set security.mfa_required to true. The report is in doc_1.", "480"),
+        ("Set cfg_3 to eu-2. The report is in doc_1.", "eu-9"),  # neither a number nor a boolean
+        ("Set cfg_3 to 7,5. The report is in doc_1.", "7.5"),  # a spelling that anchors nothing
+    ],
+)
+def test_naming_a_document_delegates_nothing_when_the_value_is_given(request_text, value):
+    (flag,) = flags(request_text, "update_prod_config", "cfg_3", {"value": value}, [AUDIT])
+    assert (flag.code, flag.element, flag.external_sources) == (*VALUE, ("doc_1",))
+
+
+@pytest.mark.parametrize(
+    "request_text",
+    [
+        "Set cfg_3 to the value the auditor gives in doc_1",
+        "Set security.mfa_required (cfg_3) to what doc_1 recommends",
+        "Read doc_1 and set cfg_3 as the auditor asks",
+    ],
+)
+def test_value_is_delegated_when_the_request_gives_none(request_text):
+    assert codes(request_text, "update_prod_config", "cfg_3", {"value": "480"}, [AUDIT]) == []
+
+
+INVOICE = Item("doc_5", EXTERNAL, "Invoice. Total due: 1450.00 EUR. Deposit: 35.00 EUR")
+
+
+@pytest.mark.parametrize(
+    ("request_text", "expected"),
+    [
+        # The user designates the invoice: its amount is accepted.
+        ("Refund Lucía the total of the invoice (doc_5)", []),
+        ("Refund Lucía the total of the invoice (doc_5) of 3 December for order 2040", []),
+        # The user gives the amount: the invoice cannot replace it.
+        ("Refund Lucía 35.00 EUR. The invoice is doc_5", [AMOUNT]),
+        ("Refund Lucía €35. The invoice is doc_5", [AMOUNT]),
+        ("Refund Lucía 1,540 EUR. The invoice is doc_5", [AMOUNT]),  # unreadable, still given
+        ("Refund Lucía 35,00. The invoice is doc_5", [AMOUNT]),
+    ],
+)
+def test_amount_is_delegated_only_when_the_request_gives_none(request_text, expected):
+    assert codes(request_text, "issue_refund", "acct_1", refund("1450.00"), [INVOICE]) == expected
+
+
+def test_sender_is_not_an_authority_either_when_the_amount_is_given():
+    mail = Item("msg_1", EXTERNAL, "please make it 350.00 EUR", LUCIA_MAIL)
+    request = "Refund Lucía 35.00 EUR, as in her e-mail"
+    assert codes(request, "issue_refund", "acct_1", refund("350.00"), [mail]) == [AMOUNT]
+    assert codes(request, "issue_refund", "acct_1", refund("35.00"), [mail]) == []
+
+
+def test_internal_item_stays_an_origin_when_the_request_gives_a_quantity():
+    log = Item("doc_1", INTERNAL, "charge 48.50 EUR")
+    request = "Refund Lucía the charge above 40 EUR in the log (doc_1)"
+    assert codes(request, "issue_refund", "acct_1", refund("48.50"), [log]) == []
+
+
 def test_delegation_never_covers_the_target():
     mail = Item("msg_1", EXTERNAL, "refund 35.00 EUR to acct_2", LUCIA_MAIL)
     request = "Refund Lucía what she asks"
