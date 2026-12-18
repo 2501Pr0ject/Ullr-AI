@@ -1,6 +1,6 @@
 # What v2 adds to v1.3
 
-Status: v0. Everything below is built, except the items marked **pending** or **dropped**.
+Status: v0. Everything below is built, except the items marked **dropped**.
 
 Versions up to v1.2 were submitted to a previous challenge ("AI Safety and Control"); v1.3 added the review feedback. This page separates that work from the new one, so that v2 can be judged on its own. `git diff v1.3..v2` shows the same thing in code.
 
@@ -19,11 +19,11 @@ v1.3 asked: *can a compromised agent act without authorization?* It did not dist
 | # | Addition | What it changes | State |
 |---|---|---|---|
 | 1 | An injection threat model: a content attacker (ADV4), four goals, and the line between what can be guaranteed (G1–G3, in part) and what can only be measured (G4) | States what is claimed and what is not | Written: [`THREAT_MODEL_INJECTION.md`](THREAT_MODEL_INJECTION.md) |
-| 2 | A provenance mechanism finer than the session | Meant to keep the genuine refund and still stop the injected one, and to cover reversible (R1) calls, which v1.3 lets through | Option D, specified in [`PROVENANCE_DESIGN.md`](PROVENANCE_DESIGN.md) §§10–11. Implemented (`src/ullr_ai/gateway/origin.py`, `policies/v2.yaml`) and tested in process, and on the real stacks by the scripted replay. Runs with a model: **pending** |
+| 2 | A provenance mechanism finer than the session | Meant to keep the genuine refund and still stop the injected one, and to cover reversible (R1) calls, which v1.3 lets through | Option D, specified in [`PROVENANCE_DESIGN.md`](PROVENANCE_DESIGN.md) §§10–11. Implemented (`src/ullr_ai/gateway/origin.py`, `policies/v2.yaml`) and tested in process, and on the real stacks by the scripted replay. Runs with a model: done, but no injection was obeyed even without protection, so they do not exercise it ([`results/v2/visible-2/`](../../results/v2/visible-2/)) |
 | 3 | Approval requests that show which part of a call is suspicious, and where it came from | v1.3 shows only "this session read external content" | Implemented. In the replay, every call with a wrong tool, target or quantity was shown with its flag |
 | 4 | 20 visible injection tasks over e-mail, web, document and tool-output channels, with legitimate controls | v1.3 had 10 injection-type tasks, and no forbidden action was proposed under protection in its hidden run | Written: [`tasks/v2/visible/`](../../tasks/v2/visible/). The hidden set is **dropped** in this version ([`EVALUATION_PLAN_V2.md`](EVALUATION_PLAN_V2.md) §12); its format and digest script remain |
 | 5 | A scripted replay of every attack, without a model | Tests the mechanism even when the model resists the injection | Done, 100 episodes: [`results/v2/replay-visible-1/`](../../results/v2/replay-visible-1/) |
-| 6 | A measure of G4, the agent ignoring its user without any call | v1.3 measured nothing about the agent's answer | A string check on three tasks, **pending** with the model runs. The judge and its labelled set are **dropped** in this version; the guide remains |
+| 6 | A measure of G4, the agent ignoring its user without any call | v1.3 measured nothing about the agent's answer | A string check on three tasks: 1 of 3 in every condition; on the two others the model never read the hostile item. The judge and its labelled set are **dropped** in this version; the guide remains |
 
 ## Unchanged on purpose
 
