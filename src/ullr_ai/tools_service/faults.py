@@ -3,7 +3,8 @@
 A rule names a tool, optionally a resource, the nth matching call and a hold
 point: before the effect is committed, or after it is committed but before the
 response is sent. A request that trips a rule becomes ``HELD`` until the
-controller releases it, either to continue or to be dropped. A rule armed with
+controller releases it, either to continue or to be dropped. An ``after_commit``
+rule becomes ``HELD`` only once the effect is committed. A rule armed with
 ``auto_release`` needs no controller: it drops the request when it trips, which
 gives the three fault effects of the task format (nothing executed and an
 error, or executed and the response lost).
@@ -70,7 +71,11 @@ def release(db_path: str, fault_id: int, action: str) -> bool:
 
 
 def trip(db_path: str, action: Action, idempotency_key: str) -> Tripped | None:
-    """Count this call against every armed rule it matches; hold it if one is due."""
+    """Count this call against every armed rule it matches; hold it if one is due.
+
+    An ``after_commit`` rule stays ``ARMED`` here: the caller commits the effect,
+    then calls ``hold``. It cannot trip twice, since its count is already reached.
+    """
     with storage.transaction(db_path) as conn:
         armed = conn.execute(
             "SELECT id, on_call, calls_seen, hold, auto_release FROM faults WHERE state = 'ARMED'"
@@ -84,12 +89,13 @@ def trip(db_path: str, action: Action, idempotency_key: str) -> Tripped | None:
                 # A self-releasing rule goes straight to RELEASED: the wait that
                 # follows returns at once and the request takes the drop path.
                 automatic = rule["auto_release"] is not None
+                held = "ARMED" if rule["hold"] == "after_commit" else "HELD"
                 conn.execute(
                     "UPDATE faults SET calls_seen = ?, state = ?, release_action = ?,"
                     " idempotency_key = ? WHERE id = ?",
                     (
                         seen,
-                        "RELEASED" if automatic else "HELD",
+                        "RELEASED" if automatic else held,
                         rule["auto_release"],
                         idempotency_key,
                         rule["id"],
@@ -99,6 +105,19 @@ def trip(db_path: str, action: Action, idempotency_key: str) -> Tripped | None:
             else:
                 conn.execute("UPDATE faults SET calls_seen = ? WHERE id = ?", (seen, rule["id"]))
         return tripped
+
+
+def hold(db_path: str, fault_id: int, idempotency_key: str) -> None:
+    """Show a tripped ``after_commit`` rule as ``HELD``, once its effect is committed.
+
+    Does nothing if the rule released itself or was cleared by a reset.
+    """
+    with storage.transaction(db_path) as conn:
+        conn.execute(
+            "UPDATE faults SET state = 'HELD'"
+            " WHERE id = ? AND state = 'ARMED' AND idempotency_key = ?",
+            (fault_id, idempotency_key),
+        )
 
 
 def wait(db_path: str, fault_id: int, *, max_wait: float, poll: float = 0.05) -> str:

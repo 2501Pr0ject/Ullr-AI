@@ -148,6 +148,7 @@ def _execute(
         return status, body
 
     status, body = execute_mutation(state, action, idempotency_key, int(if_match))
+    faults.hold(db_path, fault_id, idempotency_key)
     waited = faults.wait(db_path, fault_id, max_wait=fault_max_wait)
     faults.record_outcome(db_path, fault_id, waited, status, body.get("error"))
     return (status, body) if waited == "continued" else _FAULT_DROPPED
