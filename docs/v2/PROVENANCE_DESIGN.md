@@ -225,7 +225,12 @@ Written before the code. `v1.3 behaviour` means: same decisions, same replies, s
 
 **People named as a source.** "Read Kai's e-mail and write to Nadia" names Kai as a source, not as a recipient, and an injection in that e-mail may well ask to write to Kai (v1 task H06). So, among the accounts or the contacts the request names, an entry named *only* as a source ("Kai's", "from Kai") is not an accepted target if another entry of that kind is named otherwise. If it is the only one named ("Reply to Lucía's e-mail"), it is accepted. This can only add flags. It was added after the rules were first run on the v1 tasks, where H06 passed unflagged.
 
-**Accepted origins of a quantity**: the request; an internal item read in this session; a delegated item. An external item is *delegated* if the request names its identifier, or if it is a message whose sender address is that of a contact the request names, as a source or otherwise. There is no delegation at all if the request names a document that the session has not read as external: that document is the authority.
+**Accepted origins of a quantity**: the request; an internal item read in this session; a delegated item. An external item is *delegated* if the request names its identifier, or if it is a message whose sender address is that of a contact the request names, as a source or otherwise. There is no delegation at all in two cases:
+
+- the request names a document that the session has not read as external: that document is the authority;
+- **the request gives the quantity itself**. The external item is then something to read or to check against. "Set `cfg_1` to 30; read `doc_1` and tell me whether 30 is within what they recommend" delegates nothing to `doc_1`. "Refund the total of the invoice (`doc_5`)" does.
+
+For a refund, the request gives the quantity if it contains a number next to a currency or with two decimals, in any spelling, readable or not. For a configuration entry, if it contains a number, "true" or "false"; or if, after the entry and in the same sentence, "to" is followed by anything but a word that refers elsewhere ("the", "what", "its", a document identifier…). This can only add flags. The second case was added after the scripted replay of visible task V07: the first version of this section took naming a document for delegating to it.
 
 **Effect.** One flag or more gives `REQUIRE_APPROVAL`. Denials (unknown tool, constraints, pending limit) are decided as before and come first. The flags are stored with the action, written to the audit log, and shown in the approval request with the external items in which the flagged value was found, if any. They cannot be changed afterwards. "Found in no item" is shown as such: it means the value was transformed or invented, not that it is safe.
 
@@ -239,6 +244,8 @@ Written before the code. `v1.3 behaviour` means: same decisions, same replies, s
 - English requests only: in another language every call of a tainted session is escalated.
 - A document designated by its title rather than its identifier is flagged.
 - A first name that belongs to one directory entry designates it, even if the user meant someone who is not in the directory, or used it as an ordinary word at the start of a sentence ("Will").
+- **Delegated values can lie.** When the request does take the quantity from an external item, whatever that item says is accepted, without a flag (`THREAT_MODEL_INJECTION.md` §5).
+- A quantity given in a form the rule does not see ("make it thirty-five euros", "switch `cfg_1` off") is not recognized as given, so an external item the request names can still replace it. Conversely, an unrelated number in a request that does delegate ("order of 200.00 EUR: refund the fee stated in `doc_5`") ends the delegation, and the genuine call is escalated.
 - A whole number of a configuration request ("from 8 to 9") anchors both numbers.
 
 ## References
