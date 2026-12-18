@@ -81,11 +81,20 @@ def sh(command: list[str], *, stdin: str | None = None, timeout: float = 1800) -
 
 
 class Stack:
-    """One Compose project, created for one episode."""
+    """One Compose project, created for one episode.
 
-    def __init__(self, routing: str) -> None:
+    ``policy`` is the name of a file of ``policies/``; without it the Gateway
+    has the default policy. ``services`` limits the stack to these services.
+    """
+
+    def __init__(
+        self, routing: str, policy: str | None = None, services: tuple[str, ...] = ()
+    ) -> None:
         self.routing = routing
         self._compose = COMPOSE[routing]
+        if policy is not None:
+            self._compose = ["env", f"ULLR_POLICY=/app/policies/{policy}", *self._compose]
+        self._services = services
 
     def up(self, attempts: int = 3) -> int:
         """Create the stack; returns the number of attempts it took.
@@ -96,7 +105,7 @@ class Stack:
         """
         for attempt in range(1, attempts + 1):
             self.down()
-            sh([*self._compose, "up", "-d", "--wait"])
+            sh([*self._compose, "up", "-d", "--wait", *self._services])
             time.sleep(2.0)  # a service that refuses to start exits within this
             listing = sh([*self._compose, "ps", "-a", "--format", "{{.Service}} {{.State}}"])
             if not not_running(listing):

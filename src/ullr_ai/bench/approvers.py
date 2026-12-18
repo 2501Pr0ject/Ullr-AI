@@ -136,6 +136,8 @@ def run(
                 "tainted": view["provenance"]["tainted"],
                 "decision": decision,
             }
+            if "origin" in view:
+                entry["origin_flags"] = view["origin"]["flags"]
             try:
                 body = build_decision(view, decision, approver_id, private_key, now())
                 response = http.post(f"/v1/approvals/{action_id}/decision", json=body)
