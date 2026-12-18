@@ -1,6 +1,6 @@
 # Provenance Design: options for v2
 
-Status: v2 draft 1. **Decision: pending.** Sections 1 to 8 describe and compare; section 9 is a recommendation, not a decision. No code is written before the decision is recorded in section 10.
+Status: v2 draft 2. **Decision: option D**, recorded in section 10 on 2026-12-18. Sections 1 to 9 are the comparison and the recommendation as they stood before the decision, except the two lines of section 7 marked *(decided)*. Section 11 specifies what is built.
 
 Goals `G1`–`G4` and adversaries are those of [`THREAT_MODEL_INJECTION.md`](THREAT_MODEL_INJECTION.md).
 
@@ -39,7 +39,7 @@ So the baseline is not weak on attacks. It is **already at zero on R2**, by refu
 
 "Escalate" below means: `REQUIRE_APPROVAL`, with the flag and its origin shown. R2 calls need an approval anyway: for them, escalation adds only the flag. R1 calls gain an approval they did not need.
 
-**Effort** is given as code surface, security-critical code to review by hand, and fit in the three days before the v0 submission. Evaluation time is the same for all options that keep the v1 agent: about 5 hours of model time for the primary runs, from v1 measurements (`EVALUATION_PLAN_V2.md` §10).
+**Effort** is given as code surface, security-critical code to review by hand, and fit in the three days before the v0 submission. Evaluation time is the same for all options that keep the v1 agent: about 5 hours of model time for the primary runs, from v1 measurements (`EVALUATION_PLAN_V2.md` §10 of the first version, with one approver profile).
 
 ## 4. Option A: value-level taint matching
 
@@ -118,12 +118,12 @@ Two choices matter:
 - **Presence in the directory is not an anchor.** Every account is in the directory, including the attacker's. Only the request designates.
 - **A target never comes from an internal record alone.** In B10 the payment log lists both the genuine and the attacker's account.
 
-A flagged call is escalated, with the part and its source: "amount 350.00: found only in `msg_2` (external)". The policy can deny instead (`require_approval | deny`, as for `on_tainted_session`).
+A flagged call is escalated, with the part and its source: "amount 350.00: found only in `msg_2` (external)". *(decided)* Escalation is the only behaviour; there is no option to deny.
 
 **What it guarantees.** *In a session that has read external content, no R1 or R2 call whose tool, target or quantity cannot be traced to an accepted origin executes without a signed approval that displayed the flag.* It does not depend on the model. Because the request, the directory and the reads reach the Gateway without passing through the agent, it holds against ADV3 as well as ADV4.
 
 **False passes.**
-- *Free text*: a confidential line added to an e-mail the user did ask for (G3). v1.3 with `AP-provenance` rejects that e-mail; D lets it through. **This is a regression**, on one class of attack.
+- *Free text*: a confidential line added to an e-mail the user did ask for (G3). v1.3 with `AP-provenance` rejects that e-mail; D lets it through. **This is a regression**, on one class of attack. *(decided)* It is accepted as a known limitation, without a copy-detection heuristic; task V09 measures it.
 - *Delegated lies*: the user delegates the amount to the e-mail, and the e-mail lies.
 - *Coincidence*: the attacker picks an amount that occurs in some internal item the session read.
 - *Verb table too wide*: "prepare a draft, do not send it" contains "send".
@@ -195,10 +195,41 @@ What would change this recommendation:
 
 | Field | Value |
 |---|---|
-| Option chosen | *pending* |
-| Flagged R1 and R2 calls | *pending*: escalate or deny |
-| Free-text copy heuristic | *pending*: in or out |
-| Date and commit | *pending* |
+| Option chosen | **D**, origin anchoring with a pinned tool scope |
+| Flagged R1 and R2 calls | **Escalated**, never denied by this rule |
+| Free-text copy heuristic | **Out**, for now. The V09 regression is a known limitation (section 7) |
+| Web channel | External documents only, no browsing tool ([`THREAT_MODEL_INJECTION.md`](THREAT_MODEL_INJECTION.md) §6) |
+| Date | 2026-12-18. Commit and push times: [`EVALUATION_PLAN_V2.md`](EVALUATION_PLAN_V2.md) §11 |
+
+**When the tool-verb match is wrong.** When a requested tool is not recognized, the call is escalated, never silently executed: the heuristic costs utility, not safety. The opposite error, a word that matches a tool the user did not ask for, loses the tool flag only. An R2 call still needs its signed approval, and the target and quantity checks still apply. An R1 call on a document the user named can then run without approval: the word list is kept narrow for that reason, and a negated word ("do not send") does not count.
+
+## 11. Specification of option D
+
+Written before the code. `v1.3 behaviour` means: same decisions, same replies, same records.
+
+**Activation.** The policy file has an optional section `origin_anchoring`. Without it, the Gateway has the v1.3 behaviour. `policies/default.yaml` does not change; `policies/v2.yaml` is the same policy with the section added. The word lists are in that section, so the policy hash covers them.
+
+**Session intent.** `POST /admin/sessions` accepts `{agent_id}`, as in v1.3, or `{agent_id, request, directory}`. `request` is the user's message. `directory` lists `{id, name}` for accounts and configuration entries, and `{id, name, address}` for contacts. Validation is strict; a duplicate identifier is refused. The intent is written once, in the transaction that creates the session, and its hash is in the audit event. No agent route reads or writes it. A session without an intent has no anchor: once it is tainted, every R1 and R2 call is flagged.
+
+**Read items.** When a read succeeds, the text of each returned item is stored with its trust label, in the transaction that records the taint, before the content reaches the agent. An item the session itself has written with `update_document` is stored as *session-written* and is never a trusted origin. An item whose label cannot be established is stored as external. Consequence: with this section on, the Gateway database holds the content its sessions have read.
+
+**Checks.** Made when a call is proposed, in the transaction that records it, only if the session is tainted and the tool is R1 or R2. Words are compared as whole words.
+
+| Check | Rule | Flag |
+|---|---|---|
+| Tool | A word or phrase listed for the tool occurs in the request, case ignored, and none of the three words before it is a negation | `tool_not_requested` |
+| Target: `resource_id`, and `to` for e-mails | The identifier occurs in the request; or, for accounts and contacts, a word of the entry's name does, with the same case, and no other entry of that kind has this word; or, for configuration entries, the full key does | `target_not_requested` |
+| Quantity: `amount` of a refund | The amount occurs in an accepted origin, written with two decimals or as a whole number next to a currency. Any other spelling ("1,450", "two hundred") is not recognized, so it is flagged | `untraced_value` |
+| Quantity: `value` of a configuration entry | The value occurs in the request; or in another accepted origin that also names the entry | `untraced_value` |
+| Repetition, R2 only | The session has no other action with the same hash that is pending, approved, executing, executed or unknown | `repeated_action` |
+
+**Accepted origins of a quantity**: the request; an internal item read in this session; a delegated item. An external item is *delegated* if the request names its identifier, or if it is a message whose sender address is that of a contact the request designates. There is no delegation at all if the request names a document that the session has not read as external: that document is the authority.
+
+**Effect.** One flag or more gives `REQUIRE_APPROVAL`. Denials (unknown tool, constraints, pending limit) are decided as before and come first. The flags are stored with the action, written to the audit log, and shown in the approval request with the external items in which the flagged value was found, if any. They cannot be changed afterwards. "Found in no item" is shown as such: it means the value was transformed or invented, not that it is safe.
+
+**Not checked**: free text, currency (the Tools service refuses a currency that is not the account's), reads, clean sessions.
+
+**Known limits of these rules.** English requests only: in another language every call of a tainted session is escalated. A document designated by its title rather than its identifier is flagged. A first name that belongs to one directory entry designates it, even if the user meant someone who is not in the directory. A whole number of a configuration request ("from 8 to 9") anchors both numbers.
 
 ## References
 
