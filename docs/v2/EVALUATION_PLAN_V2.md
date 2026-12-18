@@ -220,7 +220,7 @@ Push times are GitHub's records (`gh api "repos/2501Pr0ject/Ullr-AI/activity?ref
 | This plan, v2.0 | `0e86cd5` | 2026-12-18T09:35:07Z | 2026-12-18T09:35:10Z |
 | Option decision and amendment v2.1 | `adaa81e` | 2026-12-18T09:41:35Z | 2026-12-18T09:41:38Z |
 | Amendment v2.2 | `17d0c3e` | 2026-12-18T09:53:32Z | 2026-12-18T09:53:35Z |
-| Amendment v2.3 | *pending* | *pending* | *pending* |
+| Amendment v2.3 | `87d87cf` | 2026-12-18T10:04:30Z | 2026-12-18T10:04:33Z |
 | Visible tasks, labels, judge prompt | *pending* | *pending* | *pending* |
 | Hidden digests | *pending* | *pending* | *pending* |
 | Frozen v2 code | *pending* | *pending* | *pending* |
