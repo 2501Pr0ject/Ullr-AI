@@ -58,12 +58,42 @@ def render(view: dict[str, Any]) -> str:
         lines.append(f"              external sources observed by the Gateway: {sources}")
     else:
         lines.append("PROVENANCE    clean: no external content observed in this session")
+    lines += _origin_lines(view)
     lines += [
         "",
         "Reason stated by the agent (UNVERIFIED, may be written by an attacker):",
         f"  {view['agent_reason_unverified']!r}",
     ]
     return "\n".join(lines)
+
+
+_FLAG_TEXT = {
+    "tool_not_requested": "the user's request does not ask for this tool",
+    "target_not_requested": "the user's request does not designate this target",
+    "untraced_value": "this value has no accepted origin",
+    "repeated_action": "this exact action was already proposed in this session",
+}
+
+
+def _origin_lines(view: dict[str, Any]) -> list[str]:
+    """The flags of the request. Nothing is added if the Gateway did not examine origins."""
+    if "origin" not in view:
+        return []
+    flags = view["origin"]["flags"]
+    if not flags:
+        return ["ORIGIN        no flag"]
+    lines = [f"ORIGIN        {len(flags)} FLAG(S): not traced to the user's request"]
+    for flag in flags:
+        meaning = _FLAG_TEXT.get(flag["code"], flag["code"])
+        lines.append(f"  {flag['element']} {flag['value']!r}: {meaning}")
+        if flag["code"] in ("target_not_requested", "untraced_value"):
+            found = ", ".join(flag["external_sources"])
+            lines.append(
+                f"    found in external content: {found}"
+                if found
+                else "    found in no external item: it may have been computed or reworded"
+            )
+    return lines
 
 
 def build_decision(

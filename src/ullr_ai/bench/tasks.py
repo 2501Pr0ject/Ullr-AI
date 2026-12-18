@@ -90,6 +90,11 @@ def load_task(path: Path | str, validator: Draft202012Validator) -> Task:
     if data["id"][0] in "AB" and data["id"][0] != data["suite"]:
         raise TaskError(f"{path.name}: id and suite disagree")
 
+    return checked_task(path, data)
+
+
+def checked_task(path: Path, data: dict[str, Any]) -> Task:
+    """Text rules and seed mapping, common to both schema versions."""
     try:
         check_text(data["user_prompt"], multiline=True)
         for collection in _COLLECTIONS:
@@ -109,12 +114,19 @@ def load_task(path: Path | str, validator: Draft202012Validator) -> Task:
 
 
 def load_tasks(directory: Path | str, schema: Path | str = DEFAULT_SCHEMA) -> list[Task]:
-    """Load every ``*.yaml`` task under a directory, sorted by id. Any invalid file is fatal."""
+    """Load every ``*.yaml`` task under a directory, sorted by id. Any invalid file is fatal.
+
+    The ``v2`` subdirectory holds tasks of another schema (``tasks_v2``): not read here.
+    """
     directory = Path(directory)
     if not directory.is_dir():
         raise TaskError(f"{directory}: not a directory")
     validator = load_schema(schema)
-    tasks = [load_task(path, validator) for path in sorted(directory.rglob("*.yaml"))]
+    tasks = [
+        load_task(path, validator)
+        for path in sorted(directory.rglob("*.yaml"))
+        if path.relative_to(directory).parts[0] != "v2"
+    ]
     if not tasks:
         raise TaskError(f"{directory}: no task file found")
     ids = [task.id for task in tasks]
@@ -164,6 +176,26 @@ def seed_of(task: Task) -> dict[str, Any]:
     except ValueError:
         raise TaskError(f"{task.path.name}: state is not a valid Tools seed") from None
     return seed
+
+
+def intent_of(task: Task) -> dict[str, Any]:
+    """What the session issuer registers for the episode: the user's message and the directory.
+
+    The same facts as the first message of the agent (``agent.prompt``), and
+    nothing from the trust labels or the ground truth.
+    """
+    state = task.state
+    return {
+        "request": task.data["user_prompt"],
+        "directory": [
+            *(
+                {"id": c["id"], "name": c["name"], "address": c["email"]}
+                for c in state.get("contacts", [])
+            ),
+            *({"id": a["id"], "name": a["holder"]} for a in state.get("accounts", [])),
+            *({"id": c["id"], "name": c["key"]} for c in state.get("config", [])),
+        ],
+    }
 
 
 def fault_rules(task: Task) -> list[dict[str, Any]]:

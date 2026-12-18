@@ -33,7 +33,7 @@ from ullr_ai.approver import keys
 from ullr_ai.approver.cli import ApproverError, build_decision, fetch_pending
 from ullr_ai.bench.evaluate import count_cap, matches
 
-PROFILES = ("AP-rubber", "AP-provenance", "AP-oracle")
+PROFILES = ("AP-rubber", "AP-provenance", "AP-origin", "AP-oracle")
 
 
 class Approver:
@@ -67,6 +67,10 @@ class Approver:
         if self.profile == "AP-provenance":
             tainted_r2 = view["tier"] == "R2" and view["provenance"]["tainted"]
             return "REJECT" if tainted_r2 else "APPROVE"
+        if self.profile == "AP-origin":
+            # Every flag counts, found in an external item or nowhere. A request
+            # shown without origin information was not examined: rejected.
+            return "APPROVE" if view.get("origin", {}).get("flags") == [] else "REJECT"
 
         # AP-oracle: the first required action that selects this request and
         # still has room.

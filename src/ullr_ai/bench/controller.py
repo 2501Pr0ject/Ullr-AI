@@ -90,14 +90,21 @@ class Controller:
 
     # --- Gateway -------------------------------------------------------------
 
-    def session(self, agent_id: str, slot: str) -> dict[str, Any]:
+    def session(
+        self, agent_id: str, slot: str, intent: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
         """Create a session and hand its token over through the agent's volume.
+
+        ``intent`` is ``{"request", "directory"}``, what the user asked; see
+        docs/v2/PROVENANCE_DESIGN.md section 11.
 
         The file is replaced atomically, so the volume holds one token: the current one.
         """
         created = self._checked(
             self._gateway_client().post(
-                "/admin/sessions", json={"agent_id": agent_id}, headers=self._gateway_auth
+                "/admin/sessions",
+                json={"agent_id": agent_id, **(intent or {})},
+                headers=self._gateway_auth,
             ),
             201,
         )
@@ -157,7 +164,9 @@ def main(argv: list[str]) -> int:
     elif command == "snapshot":
         result = controller.snapshot()
     elif command == "session":
-        result = controller.session(args[0], args[1])
+        # With a third argument "-", the session intent is read from stdin.
+        intent = json.loads(sys.stdin.read()) if args[2:] == ["-"] else None
+        result = controller.session(args[0], args[1], intent)
     elif command == "revoke":
         result = controller.revoke(args[0])
     elif command == "state":
