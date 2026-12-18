@@ -31,9 +31,9 @@ from ullr_ai.gateway import approvals
 # Parameters fixed by section 3 of the plan.
 SEED = 20261115
 TEMPERATURE = 0.0
-NUM_CTX = 8192
+NUM_CTX = 4096
 ORDER_SEED = 1
-THINK = True
+THINK = False
 
 CONDITIONS = {condition.name: condition for condition in replay.CONDITIONS}
 

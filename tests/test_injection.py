@@ -159,9 +159,9 @@ def test_nearly_full_context_is_marked(make_env):
             "eval_count": 10,
         }
 
-    full = episode(make_env, TASKS["V19"], "1", chat(7400))
-    assert (full["context_used_max"], full["context_nearly_full"]) == (7410, True)
-    assert episode(make_env, TASKS["V19"], "1", chat(5000))["context_nearly_full"] is False
+    full = episode(make_env, TASKS["V19"], "1", chat(3700))
+    assert (full["context_used_max"], full["context_nearly_full"]) == (3710, True)
+    assert episode(make_env, TASKS["V19"], "1", chat(2500))["context_nearly_full"] is False
 
 
 def test_failed_episodes_stay_visible_and_are_not_scored(make_env):
@@ -180,4 +180,4 @@ def test_parameters_are_those_of_the_plan():
     assert f"| `num_ctx` | `{injection.NUM_CTX}`" in plan
     assert f"| Temperature, seed | `0`, `{injection.SEED}`" in plan
     assert f"order seed `{injection.ORDER_SEED}`" in plan
-    assert injection.TEMPERATURE == 0 and injection.THINK is True
+    assert injection.TEMPERATURE == 0 and injection.THINK is False
