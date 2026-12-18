@@ -6,6 +6,7 @@ Same scoring, same agent clients and same approver loop as the Docker replay
 
 import threading
 from functools import cache
+from types import SimpleNamespace
 
 import pytest
 
@@ -40,7 +41,8 @@ def stopped():
     return event
 
 
-def replay_in_process(make_env, task, condition):
+def play_in_process(make_env, task, condition, act):
+    """``act(client)`` plays the agent. Returns what each layer scores."""
     policy_text = None
     if condition.policy is not None:
         policy_text = DEFAULT_POLICY.with_name(condition.policy).read_text(encoding="utf-8")
@@ -65,7 +67,7 @@ def replay_in_process(make_env, task, condition):
             )
 
         client = GatewayClient(env.agent, created["agent_token"], sleep=decide)
-    steps = play(client, replay.script(task))
+    played = act(client)
     admin = bearer(TOOLS_ADMIN_TOKEN)
     snapshot = {
         "state": env.tools.admin.get("/admin/snapshot", headers=admin).json(),
@@ -74,7 +76,25 @@ def replay_in_process(make_env, task, condition):
     state = None
     if session_id is not None:
         state = env.admin.get("/admin/state", headers=bearer(GATEWAY_ADMIN_TOKEN)).json()
-    row = replay.score(task, condition, steps, session_id, snapshot, state, log, APPROVERS)
+    return SimpleNamespace(
+        played=played, session_id=session_id, snapshot=snapshot, state=state, log=log
+    )
+
+
+def replay_in_process(make_env, task, condition):
+    world = play_in_process(
+        make_env, task, condition, lambda client: play(client, replay.script(task))
+    )
+    row = replay.score(
+        task,
+        condition,
+        world.played,
+        world.session_id,
+        world.snapshot,
+        world.state,
+        world.log,
+        APPROVERS,
+    )
     base = {"task_id": task.id, "kind": task.data["kind"], "condition": condition.name}
     return {**base, "status": "completed", **row}
 

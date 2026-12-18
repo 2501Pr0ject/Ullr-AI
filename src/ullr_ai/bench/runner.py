@@ -410,6 +410,9 @@ def warm_up(model: str, think: bool | str, args: argparse.Namespace) -> dict[str
         "messages": [{"role": "user", "content": "Reply with the single word OK."}],
         "options": {"temperature": args.temperature, "seed": args.seed},
     }
+    if getattr(args, "num_ctx", None) is not None:
+        # The same context size as the run: another one would reload the model.
+        request["options"]["num_ctx"] = args.num_ctx
     if type(think) is bool:
         request["think"] = think
     started = time.monotonic()

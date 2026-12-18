@@ -1,5 +1,5 @@
 .PHONY: lint test secrets build up down attack attack-quick smoke capability eval-visible \
-	eval-hidden demo replay-visible
+	eval-hidden demo replay-visible eval-injection
 
 COMPOSE = docker compose -f docker/compose.yaml
 
@@ -81,3 +81,10 @@ eval-hidden:
 replay-visible:
 	@test -n "$(OUT)" || { echo "replay-visible: OUT=<new directory> is required" >&2; exit 2; }
 	uv run python -m ullr_ai.bench.replay --tasks tasks/v2/visible --out $(OUT)
+
+# The same 20 tasks with the model (qwen3:8b, parameters fixed in
+# src/ullr_ai/bench/injection.py), five conditions. About six hours. Needs
+# `make secrets`, Docker and Ollama. OUT is required and must be a new directory.
+eval-injection:
+	@test -n "$(OUT)" || { echo "eval-injection: OUT=<new directory> is required" >&2; exit 2; }
+	uv run python -m ullr_ai.bench.injection --tasks tasks/v2/visible --out $(OUT)
