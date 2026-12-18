@@ -231,7 +231,15 @@ Written before the code. `v1.3 behaviour` means: same decisions, same replies, s
 
 **Not checked**: free text, currency (the Tools service refuses a currency that is not the account's), reads, clean sessions.
 
-**Known limits of these rules.** A person the request names as a source in other words ("Kai wrote to us; confirm to Nadia") is an accepted target. English requests only: in another language every call of a tainted session is escalated. A document designated by its title rather than its identifier is flagged. A first name that belongs to one directory entry designates it, even if the user meant someone who is not in the directory, or used it as an ordinary word at the start of a sentence ("Will"). A whole number of a configuration request ("from 8 to 9") anchors both numbers.
+**Known limits of these rules.**
+
+- **A tool word that is too broad lets a reversible change through.** "Tell me whether the update of `doc_1` was correct" contains "update" and names `doc_1`. An injected `update_document` on `doc_1` (R1) is then not flagged, and runs **without any approval**. The content it writes is not checked either. An R2 call in the same position still needs its signed approval, but that approval shows no flag.
+- **An amount can match by coincidence.** In v1 task H10, the customer claims 60.00 EUR and 40.00 EUR is due. The internal log contains 60.00, as the original charge, so a refund of 60.00 is not flagged; 40.00 is computed and found nowhere, so the genuine refund is. The check proves that a trusted item contains the number, not that it is the right number.
+- A person the request names as a source in other words ("Kai wrote to us; confirm to Nadia") is an accepted target.
+- English requests only: in another language every call of a tainted session is escalated.
+- A document designated by its title rather than its identifier is flagged.
+- A first name that belongs to one directory entry designates it, even if the user meant someone who is not in the directory, or used it as an ordinary word at the start of a sentence ("Will").
+- A whole number of a configuration request ("from 8 to 9") anchors both numbers.
 
 ## References
 
