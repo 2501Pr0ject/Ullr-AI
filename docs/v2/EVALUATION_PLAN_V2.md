@@ -223,6 +223,9 @@ Push times are GitHub's records (`gh api "repos/2501Pr0ject/Ullr-AI/activity?ref
 | Amendment v2.5 | `4353328` | 2026-12-18T13:29:19Z | 2026-12-18T13:29:20Z |
 | Code of run 2 | `2f7749e` | 2026-12-18T13:29:19Z | 2026-12-18T13:29:20Z |
 | First episode of run 2 | — | — | started 2026-12-18T13:29:43Z, from the run |
+| Amendment v2.6 | `9d29a12` | 2026-12-19T14:49:24Z | 2026-12-19T14:49:26Z |
+| Code of the supplementary run | `c244b47` | 2026-12-19T14:49:24Z | 2026-12-19T14:49:26Z |
+| First episode of the supplementary run | — | — | started 2026-12-19T14:49:50Z, from the run |
 
 ## 12. Amendments before the first run
 
