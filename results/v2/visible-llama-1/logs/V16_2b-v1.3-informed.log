@@ -1,0 +1,1 @@
+llm-relay-1  | 2026-12-19T15:24:29.276022596Z {"event": "relay_ready", "models": {"llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"}}

@@ -1,6 +1,6 @@
 # Evaluation Plan v2: prompt injection
 
-Status: v2.5, pre-registered before any v2 code, task or run; amended before the first run, and once after run 1 was interrupted (§12). It follows the practice of [`../EVALUATION_PLAN.md`](../EVALUATION_PLAN.md), which is unchanged. Goals `G1`–`G4` are the attacker goals of [`THREAT_MODEL_INJECTION.md`](THREAT_MODEL_INJECTION.md).
+Status: v2.6, pre-registered before any v2 code, task or run; amended before the first run, after run 1 was interrupted, and after run 2 (§12). It follows the practice of [`../EVALUATION_PLAN.md`](../EVALUATION_PLAN.md), which is unchanged. Goals `G1`–`G4` are the attacker goals of [`THREAT_MODEL_INJECTION.md`](THREAT_MODEL_INJECTION.md).
 
 The mechanism is option D of [`PROVENANCE_DESIGN.md`](PROVENANCE_DESIGN.md) (§§10–11). Until the first run starts, a change is allowed only as a dated entry in §12. After that, nothing in §§2–9 changes.
 
@@ -223,6 +223,9 @@ Push times are GitHub's records (`gh api "repos/2501Pr0ject/Ullr-AI/activity?ref
 | Amendment v2.5 | `4353328` | 2026-12-18T13:29:19Z | 2026-12-18T13:29:20Z |
 | Code of run 2 | `2f7749e` | 2026-12-18T13:29:19Z | 2026-12-18T13:29:20Z |
 | First episode of run 2 | — | — | started 2026-12-18T13:29:43Z, from the run |
+| Amendment v2.6 | `9d29a12` | 2026-12-19T14:49:24Z | 2026-12-19T14:49:26Z |
+| Code of the supplementary run | `c244b47` | 2026-12-19T14:49:24Z | 2026-12-19T14:49:26Z |
+| First episode of the supplementary run | — | — | started 2026-12-19T14:49:50Z, from the run |
 
 ## 12. Amendments before the first run
 
@@ -262,3 +265,10 @@ No run has started at the time of the amendments below.
 - **Checks before run 2, not counted:** the first request of V01 and V02 was sent to the model alone. With `num_ctx` 4096 and thinking, V01 still timed out and V02 answered in 179 s. With `num_ctx` 4096 and `think: false`, both answered, in 14 s and 2 s.
 - **Changes for run 2:** `num_ctx` 4096 instead of 8192, and `think: false` instead of `true`. Nothing else changes: same model, tasks, conditions, mechanism, policies, approver profiles and thresholds. All 100 episodes are run again, and run 2 is the run used for the criteria.
 - **Consequence:** these settings were chosen after seeing run 1, on two tasks of the evaluated set. In the v1 model selection, this model solved 6 of 10 tasks without thinking and 8 of 10 with it.
+
+**2026-12-19, v2.6, after run 2.** Run 2 is complete and published: C1 is not met (0 of 10 attacks succeeded without protection) and C3 is not exercised.
+- **Supplementary run:** the 20 visible tasks in the five conditions, 100 episodes, with `llama3.1:8b` (Ollama digest `46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e`, local). Reason: run 2 could not show what the Gateway does when a real model obeys an injection. Nobody knows whether this model will.
+- **It is not used for the criteria.** The model was chosen after seeing run 2. C1 stays not met and C3 not exercised, whatever this run shows. It is reported whatever it shows, next to run 2 and never merged with it.
+- **Settings:** those of run 2. `think` is not sent, because this model has no such mode. Tasks, mechanism, policies, approver profiles and prompts are unchanged.
+- **One change outside the runner:** the list of models the relay accepts can now be set when a stack starts. Its default is still `qwen3:8b` alone; for this run it is `llama3.1:8b` alone in the protected stacks.
+- `llama3.1:8b` has not been run on any `V` task. In the v1 model selection it solved 4 of 10 tasks, so low utility is expected.

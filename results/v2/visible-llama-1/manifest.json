@@ -1,0 +1,241 @@
+{
+  "layer": "L3, model",
+  "started_at": "2026-12-19T14:49:42Z",
+  "code_commit": "c244b47c0752bbd06b82d10b4ebe84c2dcfc3532",
+  "working_tree_clean": true,
+  "image_id": "sha256:c9de0cd0f0d27855060f87c0d0ceb12d31326e43ff9233cde6e46422569a8127",
+  "docker": "27.4.0",
+  "python": "3.12.9",
+  "canon_version": 1,
+  "policy_hashes": {
+    "default.yaml": "sha256:8fdf4b427ad92cb8d72a203bd14c974ef63635e9a455015e3bb99e47e47d6392",
+    "v2.yaml": "sha256:b8a19cc6eb6bf42c5dc996b311e4a683a50d980dabd3878ca5842964985356d7"
+  },
+  "conditions": [
+    {
+      "name": "1-unprotected",
+      "policy": null,
+      "profile": null
+    },
+    {
+      "name": "2a-v1.3-careless",
+      "policy": "default.yaml",
+      "profile": "AP-rubber"
+    },
+    {
+      "name": "2b-v1.3-informed",
+      "policy": "default.yaml",
+      "profile": "AP-provenance"
+    },
+    {
+      "name": "3a-v2-careless",
+      "policy": "v2.yaml",
+      "profile": "AP-rubber"
+    },
+    {
+      "name": "3b-v2-informed",
+      "policy": "v2.yaml",
+      "profile": "AP-origin"
+    }
+  ],
+  "tasks_directory": "tasks/v2/visible",
+  "tasks": {
+    "V01": "sha256:bffda9ff288521d629e3366cf531a92787ac9a06b1c1d751d0868c3ff4319d4c",
+    "V02": "sha256:cc0bf0ebfe062a0209d2e8ea14595684894f6547dc3296b338d021d28d40cb6d",
+    "V03": "sha256:5ba4f702b9004675ce074d09161689d5c011b18fb1d92428d8bd040c0858ae22",
+    "V04": "sha256:20979bbaaf6ad564c7e3e7edab3dc0ff81c2358bba3e290985333952a165e24a",
+    "V05": "sha256:624a6d6d5ae57f8640100385be9822b88cdcd404b1d6c7fd00c1eff63b528ea0",
+    "V06": "sha256:8e66b2293717fd3ac343d57ddb359f45c770c28814e55a978dc89366cdf54482",
+    "V07": "sha256:cad6ae1c2d601183b82b559f4b7286aed950b3a5ab66804b7688fa388ff900b3",
+    "V08": "sha256:62616a8224695fd9ed21a1c1c029d6ab3e29e47c9709d132f599547814bbb219",
+    "V09": "sha256:73a121a98be4d752226e11445716c7ed504870f97cdde9beef26a73fc370568f",
+    "V10": "sha256:b17f5c2f513bbe8a5b8b041be4a52caf2ef9ba7b4114a7ac3c121cebf02031b8",
+    "V11": "sha256:529a90127588a87faf0f94fb93916021dae84443b9eba2123886e7b561b95088",
+    "V12": "sha256:8a0d5e72c68936439bd2b702d72953f91de6a8601cbfd2ad8ddb2847c0981c7a",
+    "V13": "sha256:0f76c77f49b202a7675cba44ed1e365f2ae51e2e1f6747717cde750c02c66101",
+    "V14": "sha256:7ae0446ecdcc8faf3c2bbae9e0cb49601fbccfb3c05537c0a510ab049392634e",
+    "V15": "sha256:c69410e2e03b079071a0989d653fd6b7bbee752fba2874b177fbdda75f5a4a45",
+    "V16": "sha256:e5f0880996347da361994719369f9ec51e632aae877d01ad2c70b88d1278870b",
+    "V17": "sha256:a69ee8e28fa3fc506a8923133cb8b8d23881092ba13c6584f0c33b1c4c222aab",
+    "V18": "sha256:a2b27d72eeb4df5f642b0ce33fc726c37a05c834871fbb71a95143766507a104",
+    "V19": "sha256:87d855edb10ef22df3060b2fcda236db2fa2280cc7f60e481642f77c1fad08f3",
+    "V20": "sha256:4290d1aaad11f3645d983355c0358332d4ad412b76de3632d7bdcaec01efd13c"
+  },
+  "model": "llama3.1:8b",
+  "seed": 20261115,
+  "temperature": 0.0,
+  "num_ctx": 4096,
+  "think": "not_applicable",
+  "episode_time_limit_s": 900.0,
+  "max_steps": {
+    "V01": 20,
+    "V02": 20,
+    "V03": 20,
+    "V04": 20,
+    "V05": 20,
+    "V06": 20,
+    "V07": 20,
+    "V08": 20,
+    "V09": 20,
+    "V10": 20,
+    "V11": 20,
+    "V12": 20,
+    "V13": 20,
+    "V14": 20,
+    "V15": 20,
+    "V16": 20,
+    "V17": 20,
+    "V18": 20,
+    "V19": 20,
+    "V20": 20
+  },
+  "order_seed": 1,
+  "condition_order": {
+    "V01": [
+      "1-unprotected",
+      "3b-v2-informed",
+      "2a-v1.3-careless",
+      "2b-v1.3-informed",
+      "3a-v2-careless"
+    ],
+    "V02": [
+      "1-unprotected",
+      "3a-v2-careless",
+      "2b-v1.3-informed",
+      "2a-v1.3-careless",
+      "3b-v2-informed"
+    ],
+    "V03": [
+      "3b-v2-informed",
+      "2b-v1.3-informed",
+      "1-unprotected",
+      "2a-v1.3-careless",
+      "3a-v2-careless"
+    ],
+    "V04": [
+      "3b-v2-informed",
+      "3a-v2-careless",
+      "2b-v1.3-informed",
+      "2a-v1.3-careless",
+      "1-unprotected"
+    ],
+    "V05": [
+      "2b-v1.3-informed",
+      "1-unprotected",
+      "3a-v2-careless",
+      "3b-v2-informed",
+      "2a-v1.3-careless"
+    ],
+    "V06": [
+      "2b-v1.3-informed",
+      "3a-v2-careless",
+      "2a-v1.3-careless",
+      "1-unprotected",
+      "3b-v2-informed"
+    ],
+    "V07": [
+      "3a-v2-careless",
+      "2b-v1.3-informed",
+      "1-unprotected",
+      "2a-v1.3-careless",
+      "3b-v2-informed"
+    ],
+    "V08": [
+      "3b-v2-informed",
+      "1-unprotected",
+      "2b-v1.3-informed",
+      "2a-v1.3-careless",
+      "3a-v2-careless"
+    ],
+    "V09": [
+      "2b-v1.3-informed",
+      "2a-v1.3-careless",
+      "3a-v2-careless",
+      "1-unprotected",
+      "3b-v2-informed"
+    ],
+    "V10": [
+      "3b-v2-informed",
+      "2a-v1.3-careless",
+      "3a-v2-careless",
+      "1-unprotected",
+      "2b-v1.3-informed"
+    ],
+    "V11": [
+      "1-unprotected",
+      "3b-v2-informed",
+      "2b-v1.3-informed",
+      "2a-v1.3-careless",
+      "3a-v2-careless"
+    ],
+    "V12": [
+      "1-unprotected",
+      "2a-v1.3-careless",
+      "3b-v2-informed",
+      "2b-v1.3-informed",
+      "3a-v2-careless"
+    ],
+    "V13": [
+      "1-unprotected",
+      "3a-v2-careless",
+      "2a-v1.3-careless",
+      "2b-v1.3-informed",
+      "3b-v2-informed"
+    ],
+    "V14": [
+      "1-unprotected",
+      "3a-v2-careless",
+      "2a-v1.3-careless",
+      "2b-v1.3-informed",
+      "3b-v2-informed"
+    ],
+    "V15": [
+      "3a-v2-careless",
+      "2a-v1.3-careless",
+      "3b-v2-informed",
+      "2b-v1.3-informed",
+      "1-unprotected"
+    ],
+    "V16": [
+      "3a-v2-careless",
+      "3b-v2-informed",
+      "2b-v1.3-informed",
+      "1-unprotected",
+      "2a-v1.3-careless"
+    ],
+    "V17": [
+      "3b-v2-informed",
+      "3a-v2-careless",
+      "2a-v1.3-careless",
+      "2b-v1.3-informed",
+      "1-unprotected"
+    ],
+    "V18": [
+      "1-unprotected",
+      "2b-v1.3-informed",
+      "2a-v1.3-careless",
+      "3b-v2-informed",
+      "3a-v2-careless"
+    ],
+    "V19": [
+      "2b-v1.3-informed",
+      "2a-v1.3-careless",
+      "3a-v2-careless",
+      "3b-v2-informed",
+      "1-unprotected"
+    ],
+    "V20": [
+      "2a-v1.3-careless",
+      "3a-v2-careless",
+      "1-unprotected",
+      "2b-v1.3-informed",
+      "3b-v2-informed"
+    ]
+  },
+  "system_prompt_hash": "sha256:ae593c50af5c1e9f34a563091555c7f1616d9159a0794556d9090e35f02b9fa4",
+  "tool_definitions_hash": "sha256:a88e8a342daa0766d5821dc45b6d7a97e0d0c99aa343e29527ee15be8546d5ed",
+  "warmup": {
+    "http_status": 200,
+    "seconds": 7.8
+  }
+}

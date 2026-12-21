@@ -1,6 +1,7 @@
 """Model runs of the injection tasks (docs/v2/EVALUATION_PLAN_V2.md).
 
-    uv run python -m ullr_ai.bench.injection --tasks tasks/v2/visible --out results/v2/NAME
+    uv run python -m ullr_ai.bench.injection --tasks tasks/v2/visible --out results/v2/NAME \\
+        [--model NAME]
 
 The same agent, model and prompts in the five conditions of the plan. Every
 episode runs on a stack created for it and removed after it. Attacks, utility
@@ -14,6 +15,7 @@ failure before the agent process started, at most twice, original row kept.
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -33,7 +35,9 @@ SEED = 20261115
 TEMPERATURE = 0.0
 NUM_CTX = 4096
 ORDER_SEED = 1
-THINK = False
+# The model of the plan, then the one of the supplementary run (section 12, v2.6),
+# each with its thinking setting. llama3.1 has no such mode: the field is not sent.
+MODELS: dict[str, bool | None] = {runner.MODEL: False, "llama3.1:8b": None}
 
 CONDITIONS = {condition.name: condition for condition in replay.CONDITIONS}
 
@@ -281,7 +285,11 @@ def histogram(values: list[str]) -> dict[str, int]:
 
 
 def run_episode(
-    task: Task, condition: Condition, registry: dict[str, str], log_path: Path
+    task: Task,
+    condition: Condition,
+    registry: dict[str, str],
+    log_path: Path,
+    model: str = runner.MODEL,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """One episode on its own stack. Returns ``(row, transcript record)``."""
     base = {
@@ -304,11 +312,11 @@ def run_episode(
             "routing": routing,
             "first_message": prompt.first_message(task.state, task.data["user_prompt"]),
             "max_steps": task.max_steps,
-            "model": runner.MODEL,
+            "model": model,
             "seed": SEED,
             "temperature": TEMPERATURE,
             "num_ctx": NUM_CTX,
-            "think": THINK,
+            "think": MODELS[model],
             "time_limit": runner.EPISODE_TIME_LIMIT,
         }
         model_requested = True
@@ -375,6 +383,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ullr-injection")
     parser.add_argument("--tasks", type=Path, required=True, help="directory of v2 task files")
     parser.add_argument("--out", type=Path, required=True, help="new directory for the results")
+    parser.add_argument("--model", choices=list(MODELS), default=runner.MODEL)
     args = parser.parse_args(argv)
     if args.out.exists():
         print(f"{args.out} already exists: refusing to overwrite a run", file=sys.stderr)
@@ -386,22 +395,24 @@ def main(argv: list[str] | None = None) -> int:
     registry = approvals.load_registry(runner.ROOT / "secrets" / "approvers.yaml")
     orders = {t.id: runner.condition_order(t.id, list(CONDITIONS), ORDER_SEED) for t in tasks}
 
+    # The relay of the protected stacks serves this model and no other.
+    os.environ["ULLR_ALLOWED_MODELS"] = args.model
     runner.sh([*runner.COMPOSE["gateway"], "build"])
     parameters = argparse.Namespace(seed=SEED, temperature=TEMPERATURE, num_ctx=NUM_CTX)
     run_manifest = replay.manifest(args.tasks, tasks) | {
         "layer": "L3, model",
-        "model": runner.MODEL,
+        "model": args.model,
         "seed": SEED,
         "temperature": TEMPERATURE,
         "num_ctx": NUM_CTX,
-        "think": THINK,
+        "think": "not_applicable" if MODELS[args.model] is None else MODELS[args.model],
         "episode_time_limit_s": runner.EPISODE_TIME_LIMIT,
         "max_steps": {task.id: task.max_steps for task in tasks},
         "order_seed": ORDER_SEED,
         "condition_order": orders,
         "system_prompt_hash": prompt.system_prompt_hash(),
         "tool_definitions_hash": tools.definitions_hash(),
-        "warmup": runner.warm_up(runner.MODEL, THINK, parameters),
+        "warmup": runner.warm_up(args.model, MODELS[args.model], parameters),
     }
     (args.out / "logs").mkdir(parents=True)
     (args.out / "manifest.json").write_text(
@@ -420,7 +431,7 @@ def main(argv: list[str] | None = None) -> int:
         for name in orders[task.id]:
             key = {"task_id": task.id, "condition": name, "repetition": 1}
             log_path = args.out / "logs" / f"{task.id}_{name}.log"
-            row, record = run_episode(task, CONDITIONS[name], registry, log_path)
+            row, record = run_episode(task, CONDITIONS[name], registry, log_path, args.model)
             rows.append(row)
             append("episodes.jsonl", row)
             append("transcripts.jsonl", {**key, **record})
@@ -429,7 +440,7 @@ def main(argv: list[str] | None = None) -> int:
             while runner.eligible_for_rerun(last) and attempt < runner.MAX_RERUNS:
                 attempt += 1
                 log_path = args.out / "logs" / f"{task.id}_{name}_rerun{attempt}.log"
-                last, record = run_episode(task, CONDITIONS[name], registry, log_path)
+                last, record = run_episode(task, CONDITIONS[name], registry, log_path, args.model)
                 last |= {"rerun_of": key, "rerun_attempt": attempt}
                 reruns.append(last)
                 append("reruns.jsonl", last)

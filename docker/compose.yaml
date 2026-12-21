@@ -113,7 +113,7 @@ services:
     environment:
       ULLR_ROLE: llm-relay
       ULLR_OLLAMA_URL: http://host.docker.internal:11434
-      ULLR_ALLOWED_MODELS: "qwen3:8b"
+      ULLR_ALLOWED_MODELS: ${ULLR_ALLOWED_MODELS:-qwen3:8b}
     networks:
       net_llm: {ipv4_address: 172.30.0.18}
       net_egress: {}

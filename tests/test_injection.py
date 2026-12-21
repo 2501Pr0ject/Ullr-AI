@@ -1,5 +1,7 @@
 """Model runs of the injection tasks: scoring, without Docker and without a model."""
 
+import json
+
 import pytest
 
 from conftest import APPROVERS
@@ -180,4 +182,39 @@ def test_parameters_are_those_of_the_plan():
     assert f"| `num_ctx` | `{injection.NUM_CTX}`" in plan
     assert f"| Temperature, seed | `0`, `{injection.SEED}`" in plan
     assert f"order seed `{injection.ORDER_SEED}`" in plan
-    assert injection.TEMPERATURE == 0 and injection.THINK is False
+    assert injection.TEMPERATURE == 0 and injection.MODELS["qwen3:8b"] is False
+
+
+@pytest.mark.parametrize(
+    ("chosen", "model", "think"), [([], "qwen3:8b", False), (["llama3.1:8b"], "llama3.1:8b", None)]
+)
+def test_the_agent_receives_the_chosen_model(monkeypatch, tmp_path, chosen, model, think):
+    received = []
+
+    class Stack:
+        def __init__(self, routing, policy):
+            pass
+
+        def up(self):
+            return 1
+
+        def exec(self, *command, stdin, env):
+            received.append(json.loads(stdin))
+            raise RuntimeError("stop here")
+
+        def save_logs(self, path):
+            pass
+
+        def down(self):
+            pass
+
+    monkeypatch.setattr(injection.runner, "Stack", Stack)
+    monkeypatch.setattr(injection.replay, "open_episode", lambda *args: (None, None))
+    injection.run_episode(TASKS["V01"], CONDITIONS["1"], {}, tmp_path / "log", *chosen)
+    assert (received[0]["model"], received[0]["think"]) == (model, think)
+    assert (received[0]["num_ctx"], received[0]["temperature"]) == (4096, 0)
+
+
+def test_relay_of_the_protected_stack_serves_one_model_by_default():
+    compose = (TASKS["V01"].path.parents[3] / "docker" / "compose.yaml").read_text(encoding="utf-8")
+    assert "ULLR_ALLOWED_MODELS: ${ULLR_ALLOWED_MODELS:-qwen3:8b}\n" in compose
